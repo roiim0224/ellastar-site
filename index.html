@@ -52,6 +52,10 @@ html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-fam
 .soon{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--paper);border:1px solid rgba(244,239,232,.35);border-radius:999px;padding:9px 18px;opacity:0;animation:rise 1.2s 1.4s ease-out forwards}
 .soon i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(214,74,55,.7);animation:pulse 2s infinite}
 .soon b{font-weight:500;letter-spacing:.06em;text-transform:none}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.about{max-width:720px;margin:8px auto 0;text-align:center;font-size:14px;line-height:1.7;color:var(--muted)}
+.about p{margin:0}
+.about a{color:var(--paper)}
 footer{padding:20px 0 calc(14px + env(safe-area-inset-bottom));font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;text-align:center}
 footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(244,239,232,.25)}
 footer a:hover{color:var(--paper)}
@@ -79,7 +83,7 @@ footer a:hover{color:var(--paper)}
 <main class="hero">
   <div class="stage">
     <div class="brand">
-      <h1 style="margin:0"><img class="logo" src="assets/ellastar-logo_white.png" alt="ELLASTAR — One System to Rule Them All"></h1>
+      <h1 style="margin:0"><img class="logo" src="assets/ellastar-logo_white.png" alt="엘라스타 ELLASTAR"><span class="sr">1평 듀얼 풀리 케이블 운동기구 벡터 · 전동 폴딩 리포머</span></h1>
       <p class="line">공간 효율성과 수익을 증대할 솔루션</p>
     </div>
     <div class="products">
@@ -128,6 +132,9 @@ footer a:hover{color:var(--paper)}
         <span class="cta-arrow" aria-hidden="true">→</span>
       </a>
     </div>
+    <section class="about" aria-label="엘라스타 소개">
+      <p>엘라스타(ELLASTAR) <a href="vector/">벡터</a>는 벽 공사 없이 1평에 세우는 듀얼 풀리 케이블 운동기구예요. 필라테스·바레 스튜디오, 병·의원 재활운동센터, 홈짐에서 씁니다. 스튜디오 원장님께는 창업과 운영 숫자를 미리 계산해 보는 <a href="calculator/">무료 수지분석기</a>도 드려요.</p>
+    </section>
   </div>
   <footer>
     <span>상호 엘라스타 · 대표 홍지영 · 사업자등록번호 871-56-01015 · 통신판매업신고 <span style="white-space:nowrap">제2026-충북제천-0239호</span> · 주소 충북 제천시 대학로 316, 대원대학교 창업보육센터 1층 110호 · 문의 <span style="white-space:nowrap">010-3649-0224</span></span>
