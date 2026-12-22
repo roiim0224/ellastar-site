@@ -35,7 +35,7 @@
   --fg:#ececef; --muted:#a3a3ad; --accent:#e35d4a; --accent-ink:#ffffff; --accent-soft:#3a1d19;
   --ok:#5cc08c; --ok-soft:#163527; --bad:#ec7a70; --bad-soft:#3d1d1b;}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html.smooth{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:110px;word-break:keep-all;overflow-wrap:anywhere}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -100,7 +100,7 @@ h2{font-size:clamp(24px,4.4vw,34px)}
 .feat .tx{padding:16px 18px 20px}
 .feat h3{font-size:19px}
 .feat p{margin:6px 0 0;color:var(--muted);font-size:15px}
-#moves{scroll-margin-top:72px}
+#moves,#for{scroll-margin-top:72px}
 .move video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 .showcase{margin:0 0 20px}
 .move h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -174,7 +174,7 @@ footer a{color:var(--muted)}
 .bar .btn{flex:1;padding:14px 10px;font-size:15px}
 .bar .btn.kakao{flex:1}
 @media (min-width:860px){.bar{display:none}body{padding-bottom:0}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html.smooth{scroll-behavior:auto}}
 
 /* 영상 */
 .film{position:relative;margin:0;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#161616}
@@ -486,6 +486,8 @@ function pick(k,user){if(!TARGET[k])return;cur=k;
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>pick(b.dataset.for,true));
 const qs=new URLSearchParams(location.search);
 if(TARGET[qs.get("for")])pick(qs.get("for"));
+// 처음 열 때(#for, #moves)는 바로 그 위치로 가고, 부드럽게 내려가기는 그 뒤 페이지 안 이동에만 씀
+addEventListener("load",()=>setTimeout(()=>document.documentElement.classList.add("smooth"),600));
 
 $("o-sido").insertAdjacentHTML("beforeend",SIDO.map(x=>`<option>${x}</option>`).join(""));
 // 유입 영상 꼬리표: ?from=key1
