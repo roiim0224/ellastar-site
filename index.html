@@ -103,7 +103,7 @@ footer a:hover{color:var(--paper)}
         </div>
         <a class="cta alt" href="vector/">
           <span class="cta-k">벡터 상담받기</span>
-          <span class="cta-s">런칭기념 40% 할인 3,270,000원</span>
+          <span class="cta-s" id="vprice">런칭기념 40% 할인 3,270,000원</span>
           <span class="cta-arrow" aria-hidden="true">→</span>
         </a>
         <a class="more" href="vector/#moves">동작 영상 보기 →</a>
@@ -166,6 +166,7 @@ function gaCamp(){try{var q=new URLSearchParams(location.search),f=q.get("from")
 var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);
 window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gaCamp();gtag("config",GA_ID);})();
 </script>
+<script>if(Date.now()>new Date("2027-01-30T23:59:59+09:00").getTime())document.getElementById("vprice").textContent="5,450,000원 · 부가세 포함";</script>
 <script src="/engagement.js?v=94d9ee80" defer></script>
 </body>
 </html>
