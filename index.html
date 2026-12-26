@@ -105,18 +105,29 @@ footer a:hover{color:var(--paper)}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .chips a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 10px;border:1px solid rgba(244,239,232,.28);border-radius:12px;color:var(--paper);text-decoration:none;font-size:15px;text-align:center;word-break:keep-all;transition:background .2s,border-color .2s}
 .chips a:hover,.chips a:focus-visible{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.rest{display:grid;grid-template-columns:1.7fr 1fr;gap:28px;padding-top:36px;border-top:1px solid rgba(244,239,232,.16)}
-.rest .prod{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
-.rest .film{box-shadow:none}
-.rest .sound i{display:none}
-.rest .prod-tx h2{font-size:20px;margin:0 0 6px}
-.fit{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:14px;padding:8px 14px;border-radius:12px;background:var(--paper);color:var(--ink);font-size:15px;font-weight:600;text-align:center;text-decoration:none;word-break:keep-all}
-.fit:hover,.fit:focus-visible{background:#fff}
-.fit+.more{display:inline-block;margin-top:6px}
+.ref{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:22px 44px;padding:36px;border-radius:20px;background:var(--paper);color:var(--ink)}
+.ref p,.ref h2{margin:0}
+.ref-tx h2{font-size:clamp(30px,3.7vw,46px);line-height:1.25;font-weight:600;letter-spacing:-.02em;margin:10px 0 12px;word-break:keep-all}
+.ref .sub{color:rgba(20,17,15,.72)}
+.how{font-size:17px;font-weight:600;word-break:keep-all}.ref .how{margin-top:18px}
+.ref-film{align-self:end;box-shadow:none}.ref-film .sound i{display:none}
+.tool{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;gap:12px}
+.tool-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cnt{font-size:18px;font-weight:600}.cnt b{font-size:46px;line-height:1.1;font-weight:700;color:#b83a28;margin-left:6px;font-variant-numeric:tabular-nums}
+.py{font-size:16px;color:rgba(20,17,15,.72);font-variant-numeric:tabular-nums}
+#fitPlan{display:block;width:100%;height:auto;border-radius:12px;background:#e6dfd5}
+.rng{display:grid;grid-template-columns:40px 1fr 56px;align-items:center;gap:12px;font-size:16px;font-weight:600}
+.rng input{width:100%;height:44px;margin:0;accent-color:var(--red);cursor:pointer;touch-action:pan-y}
+.rng input:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+.rng output{text-align:right;font-variant-numeric:tabular-nums}
+.fold{font-size:15px;min-height:1.5em;word-break:keep-all}
+.tool .more{color:var(--ink);text-decoration-color:rgba(20,17,15,.4);padding:4px 0}
+.ref-fine{font-size:13px;line-height:1.6;color:rgba(20,17,15,.72);word-break:keep-all}
+.rest{padding-top:0}
 .calc{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:24px;border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none;word-break:keep-all}
 .calc:hover,.calc:focus-visible{background:#fff}
 .calc-k{font-size:19px;font-weight:600}.calc-s{font-size:14px;color:rgba(20,17,15,.72)}.calc-go{margin-top:8px;font-weight:600;color:#b83a28}
-@media (max-width:860px){.hero{padding-top:14px}.stage{gap:32px}.logo{width:132px}.line{font-size:12.5px}.lead{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:-16px}.lead h2{font-size:29px;margin:6px 0 8px}.sub{font-size:15.5px}.lead .price{margin:14px 0 14px}.price b{font-size:28px}.lead .cta{max-width:none}.chips{grid-template-columns:1fr 1fr}.chips a{font-size:14px}.rest,.rest .prod{grid-template-columns:minmax(0,1fr)}.rest .prod{gap:14px}}
+@media (max-width:860px){.hero{padding-top:14px}.stage{gap:32px}.logo{width:132px}.line{font-size:12.5px}.lead{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:-16px}.lead h2{font-size:29px;margin:6px 0 8px}.sub{font-size:15.5px}.lead .price{margin:14px 0 14px}.price b{font-size:28px}.lead .cta{max-width:none}.ref{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:18px;padding:24px 16px;margin:0 -4px}.ref-tx h2{font-size:29px;margin:6px 0 8px}.ref .how{margin-top:10px;font-size:15.5px}.tool{grid-column:auto;grid-row:auto}.ref-film{order:3}.cnt b{font-size:40px}.chips{grid-template-columns:1fr 1fr}.chips a{font-size:14px}}
 </style>
 <!-- Microsoft Clarity (화면 흐름·히트맵 분석, 입력값은 가려짐) -->
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zpbz5207y0");</script>
@@ -149,8 +160,33 @@ footer a:hover{color:var(--paper)}
       </div>
     </article>
 
+    <section class="ref" id="reformer" aria-labelledby="ref-h">
+      <div class="ref-tx">
+        <p class="name">ELLASTAR 리포머 <span class="tag new">판매 중</span></p>
+        <h2 id="ref-h">우리 스튜디오에<br>몇 대 들어갈까요?</h2>
+        <p class="sub">공간을 접어 쓰는 스튜디오용 전동 폴딩 리포머</p>
+        <p class="how">가로와 세로를 움직이면 대수가 바로 바뀝니다.</p>
+      </div>
+      <figure class="film ref-film">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/reformer-film-poster.jpg" aria-label="ELLASTAR 전동 폴딩 리포머 3D 영상, 64초">
+          <source src="assets/reformer-film.mp4#t=3.5" type="video/mp4">
+        </video>
+        <button class="sound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span>소리 켜기<i> · 처음부터 보기</i></span></button>
+      </figure>
+      <div class="tool">
+        <div class="tool-top"><p class="cnt" aria-live="polite">리포머 <b id="fitN">6대</b></p><p class="py" id="fitP">8 × 6m · 14.5평</p></div>
+        <svg id="fitPlan" viewBox="0 0 480 270" role="img" aria-label="리포머 배치 미리보기"></svg>
+        <label class="rng"><span>가로</span><input type="range" id="fitW" min="3" max="15" step="0.5" value="8"><output id="fitWo">8m</output></label>
+        <label class="rng"><span>세로</span><input type="range" id="fitD" min="3" max="15" step="0.5" value="6"><output id="fitDo">6m</output></label>
+        <p class="fold" id="fitF">접으면 빈 바닥이 10.0평에서 13.5평으로 넓어집니다.</p>
+        <a class="cta" id="fitGo" href="planner/" data-track="planner_open"><span class="cta-k">내 스튜디오에 직접 놓아 보기</span><span class="cta-s">문과 기둥까지 넣고 3D로 확인</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+        <a class="more" href="https://pf.kakao.com/_XlxhWX/chat" target="_blank" rel="noopener" data-track="kakao_click">카카오톡으로 구매 상담</a>
+        <p class="ref-fine">문 1곳, 리포머 옆 간격과 앞 통로 80cm로 계산한 참고용입니다. 접으려면 천장 높이 2.48m가 필요하며, 실제 설치 대수는 현장 확인 뒤 정해집니다.</p>
+      </div>
+    </section>
+
     <nav class="where" aria-labelledby="where-h">
-      <h2 id="where-h">어디에 두실 건가요?</h2>
+      <h2 id="where-h">벡터, 어디에 두실 건가요?</h2>
       <div class="chips">
           <a href="vector/?for=studio#for" data-home="for_studio">필라테스·요가 스튜디오</a>
           <a href="vector/?for=barre#for" data-home="for_barre">바레 스튜디오</a>
@@ -164,20 +200,6 @@ footer a:hover{color:var(--paper)}
     </nav>
 
     <div class="rest">
-      <article class="prod">
-        <figure class="film">
-          <video autoplay muted loop playsinline preload="metadata" poster="assets/reformer-film-poster.jpg" aria-label="ELLASTAR 전동 폴딩 리포머 3D 영상, 64초">
-            <source src="assets/reformer-film.mp4#t=3.5" type="video/mp4">
-          </video>
-          <button class="sound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span>소리 켜기<i> · 처음부터 보기</i></span></button>
-        </figure>
-        <div class="prod-tx">
-          <h2>ELLASTAR 리포머 <span class="tag">판매 중</span></h2>
-          <p>공간을 접어 쓰는 스튜디오용 전동 폴딩 리포머</p>
-          <a class="fit" href="planner/" data-track="planner_open">우리 스튜디오에 몇 대 들어갈까요?</a>
-          <a class="more" href="https://pf.kakao.com/_XlxhWX/chat" target="_blank" rel="noopener" data-track="kakao_click">카카오톡으로 구매 상담</a>
-        </div>
-      </article>
       <a class="calc" href="calculator/" data-home="calculator">
         <span class="calc-k">내 스튜디오, 한 달에 얼마 남을까?</span>
         <span class="calc-s">필라테스 · 바레 · 요가 스튜디오 수지분석기</span>
@@ -213,6 +235,33 @@ footer a:hover{color:var(--paper)}
     a.addEventListener('click',function(){if(window.gtag)gtag('event','home_click',{place:a.dataset.home});});
   });
   document.querySelectorAll('[data-track]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event',a.dataset.track,{place:'home_reformer'});});});
+})();
+</script>
+<script>
+// 리포머 몇 대: 배치도(planner)와 같은 계산으로 미리 만든 표(planner/fit.json)를 읽어 바로 보여 준다
+(function(){
+  var $=function(i){return document.getElementById(i)},T=null,used=false,W=$('fitW'),D=$('fitD');
+  function draw(){
+    var w=+W.value*1000,d=+D.value*1000,py=w*d/3305785,k=Math.min(448/w,238/d),x0=240-w*k/2,y0=135-d*k/2,h='';
+    $('fitWo').textContent=W.value+'m';$('fitDo').textContent=D.value+'m';$('fitP').textContent=W.value+' × '+D.value+'m · '+py.toFixed(1)+'평';
+    if(!T)return;
+    var raw=T[(W.value-3)*2][(D.value-3)*2],L=raw?raw.split('.').map(function(t){return{w:+t[0],u:parseInt(t.slice(1),36)}}):[],n=L.length;
+    function box(wl,a,b,dp){return wl===0?[a,0,b-a,dp]:wl===2?[a,d-dp,b-a,dp]:wl===1?[w-dp,a,dp,b-a]:[0,a,dp,b-a];}
+    function rc(b,at){return '<rect x="'+(x0+b[0]*k).toFixed(1)+'" y="'+(y0+b[1]*k).toFixed(1)+'" width="'+(b[2]*k).toFixed(1)+'" height="'+(b[3]*k).toFixed(1)+'" '+at+'/>';}
+    h+=rc([0,0,w,d],'fill="#fff" stroke="#14110f" stroke-width="5"');
+    h+=rc([w/2-450,d-900,900,900],'fill="#f7e3df" stroke="#d64a37" stroke-dasharray="3 3"');
+    L.forEach(function(i){h+=rc(box(i.w,i.u-435,i.u+435,2832),'rx="2" fill="#dcc08d" stroke="#7d5c26"');var m=box(i.w,i.u-330,i.u+330,2600),q=box(i.w,i.u-330,i.u+330,800);
+      if(i.w===0){m[1]=800;m[3]=1800}else if(i.w===2){m[3]=1800}else if(i.w===1){m[2]=1800}else{m[0]=800;m[2]=1800}
+      if(i.w===2)m[1]=d-2600;if(i.w===1)m[0]=w-2600;h+=rc(m,'rx="1.5" fill="#3b383a"');});
+    $('fitPlan').innerHTML=h;$('fitPlan').setAttribute('aria-label',W.value+'×'+D.value+'m 방에 리포머 '+n+'대를 놓은 평면도');
+    $('fitN').textContent=n+'대';
+    var a=py-n*870*2832/3305785,b=py-n*870*670/3305785;
+    $('fitF').textContent=n?'접으면 빈 바닥이 '+a.toFixed(1)+'평에서 '+b.toFixed(1)+'평으로 넓어집니다.':'이 크기에는 펼칠 자리가 부족합니다. 간격을 조절해 직접 확인해 보세요.';
+    var q=new URLSearchParams(location.search).get('from'),f=q&&/^[A-Za-z0-9_-]{1,40}$/.test(q)?'&from='+q:'';
+    $('fitGo').href='planner/?auto=1'+f+'#1~'+w+'_'+d+'_2700_800_800_0000_300~d_2_'+w/2+'_900'+L.map(function(i){return '~r_'+i.w+'_'+i.u+'_0'}).join('');
+  }
+  [W,D].forEach(function(e){e.addEventListener('input',draw);e.addEventListener('change',function(){if(!used&&window.gtag)gtag('event','fit_try',{place:'home_reformer'});used=true;});});
+  draw();fetch('planner/fit.json?v=1').then(function(r){return r.json()}).then(function(t){T=t;draw();}).catch(function(){});
 })();
 </script>
 <script>

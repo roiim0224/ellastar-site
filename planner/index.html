@@ -319,7 +319,10 @@ $("copy").onclick=async()=>{toast(await copy()?"배치 링크를 복사했습니
 $("ask").onclick=()=>{const c=copy();window.open("https://pf.kakao.com/_XlxhWX/chat","_blank","noopener");track("kakao_click",{place:"planner"});c.then(k=>toast(k?"복사했습니다. 카톡 창에 붙여넣어 주세요.":"복사하지 못했습니다. 주소창의 주소를 복사해 주세요."));};
 new ResizeObserver(()=>{if(mode==="2d"&&!drag)render({keepPanel:1});}).observe(P.parentElement);
 addEventListener("hashchange",()=>{const s=decode(location.hash.slice(1));if(s){S=s;touched();sel=null;syncInputs();render();}});
-const init=decode(location.hash.slice(1));if(init)S=init;else{autoRef();auto.ref=true;}syncInputs();render();
+const init=decode(location.hash.slice(1));if(init)S=init;else{autoRef();auto.ref=true;}
+// 첫 페이지에서 크기를 정하고 온 경우: 방을 바꾸면 다시 채워지게 하고, 공유 링크에는 표시를 남기지 않는다
+if(init&&/[?&]auto=1/.test(location.search)){auto.ref=true;const q=new URLSearchParams(location.search);q.delete("auto");history.replaceState(null,"",location.pathname+(q.size||q.toString()?"?"+q:"")+location.hash);}
+syncInputs();render();
 </script>
 <script src="/engagement.js?v=94d9ee80" defer></script>
 </body></html>
