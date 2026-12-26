@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>Pilates Studio Layout Planner in 2D & 3D | ELLASTAR</title>
+<meta name="description" content="Free planner: enter your room size, then place ELLASTAR folding reformers and VECTOR cable towers in 2D and 3D. See how many fit and how much floor is clear when folded.">
+<link rel="canonical" href="https://ellastar.co.kr/en/planner/">
+<meta property="og:title" content="How many reformers fit in your studio? | ELLASTAR">
+<meta property="og:description" content="Free planner: enter your room size, then place ELLASTAR folding reformers and VECTOR cable towers in 2D and 3D. See how many fit and how much floor is clear when folded.">
+<meta property="og:image" content="https://ellastar.co.kr/assets/reformer-film-poster.jpg">
+<meta property="og:url" content="https://ellastar.co.kr/en/planner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELLASTAR">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ko" href="https://ellastar.co.kr/planner/"><link rel="alternate" hreflang="en" href="https://ellastar.co.kr/en/planner/"><link rel="alternate" hreflang="x-default" href="https://ellastar.co.kr/en/planner/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ELLASTAR studio layout planner","url":"https://ellastar.co.kr/en/planner/","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","description":"Free planner: enter your room size, then place ELLASTAR folding reformers and VECTOR cable towers in 2D and 3D. See how many fit and how much floor is clear when folded.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://ellastar.co.kr/#org","@type":"Organization","name":"ELLASTAR","url":"https://ellastar.co.kr/en/"}}</script>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f6f6f4;--surface:#fff;--surface-2:#efefec;--line:#dedcd6;--fg:#1b1b1d;--muted:#5f5f66;--accent:#c9412f;--accent-soft:#fbe9e6;--ok:#1f7a4d;--ok-soft:#dff1e7;--warn:#8a5a00;--warn-soft:#fff0cc;--bad:#b0362f;--bad-soft:#f8e1df;--wood:#e3c48f;--wood-line:#8d6529;--mat:#3a3a40;--vec:#cfe0ea;--vec-line:#38637b;--yoga:#a9c4b4;--yoga-line:#3f6a55;--f:"IBM Plex Sans",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121214;--surface:#1b1b1f;--surface-2:#24242a;--line:#3b3b44;--fg:#ececef;--muted:#a9a9b3;--accent:#d9503d;--accent-soft:#3a1d19;--ok:#5cc08c;--ok-soft:#163527;--warn:#f0c25c;--warn-soft:#3b2e10;--bad:#ec7a70;--bad-soft:#3d1d1b;--wood:#a98650;--wood-line:#e6c48c;--mat:#17171a;--vec:#2f5468;--vec-line:#a9d3e8;--yoga:#3d5f50;--yoga-line:#a5d0ba;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--f);word-break:keep-all;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}.top img{height:20px;display:block}.top .dk{display:none}
+@media (prefers-color-scheme:dark){.top .lt{display:none}.top .dk{display:block}}
+.top a.k{font-size:14px;font-weight:700;color:var(--accent);text-decoration:none;padding:10px 0}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.3;margin:28px 0 6px;letter-spacing:-.02em;text-wrap:balance}
+.lead{margin:0 0 20px;color:var(--muted)}
+.steps{list-style:none;counter-reset:s;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 20px;font-size:14px;color:var(--muted)}.steps li{counter-increment:s;position:relative;padding-left:34px}.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}.steps b{display:block;color:var(--fg);font-size:15px}
+.guide{margin-bottom:20px;padding:12px 16px}.guide dl{margin:10px 0 4px;display:grid;grid-template-columns:170px 1fr;gap:8px 16px;font-size:14px}.guide dt{font-weight:600}.guide dd{margin:0;color:var(--muted)}
+.app{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start}
+.side{display:grid;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:16px;margin:0 0 10px}
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+label{font-size:13px;color:var(--muted);display:block}
+input[type=number]{width:100%;min-height:44px;font:600 16px var(--f);padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);margin-top:3px;font-variant-numeric:tabular-nums}
+button,.btn{font:600 14px/1.3 var(--f);min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:hover{border-color:var(--muted)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pri{background:var(--accent);border-color:var(--accent);color:#fff}.kakao{background:#fee500;border-color:#fee500;color:#191919}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sp{margin-top:8px}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}.ref-note{margin:0;padding:0 16px 14px}
+details summary{cursor:pointer;font-weight:600;font-size:15px;min-height:28px}
+.walls{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}.walls label{display:flex;gap:8px;align-items:center;min-height:40px;font-size:14px;color:var(--fg)}.walls input{width:19px;height:19px;accent-color:var(--accent)}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tg[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}
+.bar .seg:first-child{margin-right:auto}.seg{display:inline-flex;background:var(--surface-2);border-radius:10px;padding:3px}.seg button{border:0;background:none;min-height:40px;padding:6px 14px;color:var(--muted)}.seg button[aria-pressed=true]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px #0003}
+.view{position:relative;height:min(64vh,620px);min-height:380px}
+#plan{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+#three{position:absolute;inset:0;touch-action:none}#three canvas{display:block}
+.cam{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}
+.it{cursor:grab;touch-action:none;outline:none}.it:focus-visible .hl,.it.sel .hl{stroke:var(--accent)}
+.sel-panel{border-top:1px solid var(--line);padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:65px}
+.sel-panel strong{margin-right:auto}.sel-panel label{display:flex;align-items:center;gap:6px}.sel-panel input{width:84px;margin:0}
+.res{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;padding:16px;border-top:1px solid var(--line)}
+.cnt{display:flex;gap:20px}.cnt b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}.cnt span{font-size:13px;color:var(--muted)}
+.free{font-size:16px}.free b{font-variant-numeric:tabular-nums}
+.meter{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden;margin:3px 0 7px}.meter i{display:block;height:100%;background:var(--ok);transition:width .3s}
+#issues{list-style:none;margin:0;padding:0 16px 14px;display:grid;gap:6px;font-size:14px}#issues li{padding:8px 12px;border-radius:9px}
+#issues .bad{background:var(--bad-soft);color:var(--bad)}#issues .warn{background:var(--warn-soft);color:var(--warn)}#issues .ok{background:var(--ok-soft);color:var(--ok)}
+.cta{padding:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cta p{margin:0;flex:1 1 240px;font-size:14px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}.tw{overflow-x:auto}
+.note{margin:20px 0 44px}.note li{margin:4px 0}.note ul{padding-left:20px;font-size:14px;color:var(--muted);margin:12px 0 0}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;font-size:13px;color:var(--muted)}footer a{color:inherit}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:11px 18px;border-radius:10px;font-size:14px;z-index:9;max-width:92vw}
+@media (max-width:860px){.wrap{padding:0 14px}.app{grid-template-columns:minmax(0,1fr)}.side{display:contents}.c-room{order:1}.c-auto{order:2}.stage{order:3}.c-add{order:4}.steps{grid-template-columns:1fr}.guide dl{grid-template-columns:1fr;gap:2px}.guide dd{margin-bottom:10px}.view{height:350px;min-height:0}.res{grid-template-columns:1fr}.cta p{flex-basis:100%}.cta button{flex:1}h1{margin-top:20px}.bar{justify-content:center}.bar .seg:first-child{margin-right:0}.bar .tg{flex:1 1 40%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.wa{background:#25d366;border-color:#25d366;color:#06210f}.eu{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;max-width:640px;margin:auto;background:#14110f;color:#f4efe8;border-radius:14px;padding:16px 18px;font-size:15px}.eu a{color:inherit}.eu div{display:flex;gap:10px;margin-top:12px}.eu .btn{flex:1;background:none;color:inherit}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/en/" aria-label="ELLASTAR home"><img class="lt" src="/assets/ellastar-logo.png" alt="ELLASTAR"><img class="dk" src="/assets/ellastar-logo_white.png" alt="ELLASTAR"></a><a class="k" href="/en/#inquiry">Get a quote</a></div></header>
+<main class="wrap">
+<h1>How many reformers fit in your studio?</h1>
+<p class="lead">Enter your room size and drag the equipment into place. Compare the room during class and with the reformers folded.</p>
+<ol class="steps"><li><b>Build the room</b> Enter the size, then add doors, windows and pillars.</li><li><b>Add equipment</b> Fill the room automatically or place units yourself.</li><li><b>Fold and compare</b> Try folded reformers, ballet bars and yoga mats.</li></ol>
+<details class="card guide"><summary>How to use the planner</summary><dl>
+<dt>Move</dt><dd>Drag with a finger or mouse in the floor plan. Reformers, doors and windows slide along the wall. To change walls, drag toward the other wall or press “Next wall”.</dd>
+<dt>Rotate, remove, resize</dt><dd>Select an item in the plan. Its buttons and size fields appear just below.</dd>
+<dt>Automatic layout</dt><dd>The room refills when you change its size, doors, pillars or clearances. Once you move equipment yourself, your layout is kept. Press “Fill with reformers” to start again. The automatic layout is one example and may not be the maximum.</dd>
+<dt>Side clearance and front aisle</dt><dd>Side clearance is the gap between two reformers, or a reformer and a pillar. Half of it is kept from side walls. The front aisle is the path beyond the end of an open reformer. The starting values are examples, not safety standards. Set them to suit your classes.</dd>
+<dt>Colors and dotted lines</dt><dd>A red outline means an overlap or a blocked spot. Yellow means a tight clearance. Dotted lines show where a reformer opens and the exercise space for VECTOR.</dd>
+<dt>3D</dt><dd>Drag to turn, and pinch or scroll to zoom. “Eye level” shows the room as if you were standing in it.</dd>
+<dt>Quotation</dt><dd>Press “Send with an inquiry” to attach this layout to your quote request, or “Send on WhatsApp” to share the link in a chat.</dd></dl></details>
+<div class="app">
+<div class="side">
+  <section class="card c-room"><h2>1. Build the room <span id="py" style="font-weight:500;color:var(--muted)"></span></h2>
+    <div class="dims"><label>Width (m)<input type="number" id="W" min="2" max="30" step="0.1" inputmode="decimal"></label><label>Depth (m)<input type="number" id="D" min="2" max="30" step="0.1" inputmode="decimal"></label><label>Ceiling (m)<input type="number" id="H" min="2" max="6" step="0.05" inputmode="decimal"></label></div>
+    <p class="hint" id="dimErr" role="alert" style="color:var(--bad)" hidden></p>
+    <div class="three" style="margin-top:12px"><button data-add="door">+ Door</button><button data-add="win">+ Window</button><button data-add="box">+ Pillar</button></div>
+    <p class="hint">Drag to move, select to resize. Add a front desk or storage unit as a pillar.</p>
+    <details style="margin-top:12px"><summary>Mark walls that cannot hold a reformer</summary>
+    <p class="hint">Reformers are fixed to the wall. Mark any wall that cannot take fixings, such as a glass front.</p>
+    <div class="walls" id="walls"></div></details></section>
+  <section class="card c-auto"><h2>2. Add equipment</h2>
+    <div class="two" style="margin-bottom:12px"><label>Side clearance (cm)<input type="number" id="gap" min="20" max="200" step="5" inputmode="numeric"></label><label>Front aisle (cm)<input type="number" id="aisle" min="40" max="300" step="5" inputmode="numeric"></label></div>
+    <button class="pri" id="autoRef" style="width:100%">Fill with reformers</button>
+    <button class="sp" id="autoVec" style="width:100%">Add VECTOR in the space left</button>
+    <label style="margin-top:12px">Gap between yoga mats (cm)<input type="number" id="mg" min="0" max="200" step="5" inputmode="numeric"></label></section>
+  <section class="card c-add"><h2>Place equipment yourself</h2>
+    <div class="three"><button data-add="ref">+ Reformer</button><button data-add="vec">+ VECTOR</button><button data-add="mat">+ Mat</button></div>
+    <button class="sp" id="clear" style="width:100%">Remove all equipment</button></section>
+</div>
+<section class="stage" aria-label="Layout">
+  <div class="bar"><div class="seg" role="group" aria-label="View"><button id="v2" aria-pressed="true">Floor plan</button><button id="v3" aria-pressed="false">3D</button></div>
+  <div class="seg" role="group" aria-label="Reformer position"><button id="fo" aria-pressed="true">Open</button><button id="fc" aria-pressed="false">Folded</button></div><button id="bb" class="tg" aria-pressed="false">Attach ballet bars</button><button id="mm" class="tg" aria-pressed="false">Lay out yoga mats</button></div>
+  <div class="view"><svg id="plan" role="group" aria-label="Studio floor plan"></svg><div id="three" hidden></div><div class="cam" id="cam" hidden><button data-cam="top">From above</button><button data-cam="eye">Eye level</button></div></div>
+  <div class="sel-panel" id="sel"></div>
+  <div class="res"><div class="cnt"><div><b id="nR">0</b><span>Reformers</span></div><div><b id="nV">0</b><span>VECTOR</span></div><div><b id="nM">0</b><span>Yoga mats</span></div></div>
+    <div class="free"><div>Clear floor, open <b id="fO"></b></div><div class="meter"><i id="mO"></i></div><div>Clear floor, folded <b id="fC"></b></div><div class="meter"><i id="mC"></i></div></div></div>
+  <p class="hint ref-note">Reference layout. The final number is set after the walls and site measurements are checked.</p>
+  <ul id="issues" aria-live="polite"></ul>
+  <div class="cta"><p>Send us this layout and we can quote from the same plan.</p><button id="copy">Copy layout link</button><button class="pri" id="ask">Send with an inquiry</button><button class="wa" id="wa">Send on WhatsApp</button></div>
+</section>
+</div>
+<section class="card note"><h2>Sizes used in the planner</h2><div class="tw"><table><thead><tr><th>Equipment</th><th>Length</th><th>Width</th><th>Height</th></tr></thead><tbody>
+<tr><td>Reformer, open</td><td>2,832 mm (111.5 in)</td><td>870 mm (34.3 in)</td><td>2,200 mm (86.6 in)</td></tr>
+<tr><td>Reformer, folded</td><td>About 670 mm (26.4 in)</td><td>870 mm (34.3 in)</td><td>2,480 mm (97.6 in)</td></tr>
+<tr><td>Reformer, folded with ballet bar</td><td>About 730 mm (28.7 in)</td><td>890 mm (35.0 in)</td><td>2,480 mm (97.6 in)</td></tr>
+<tr><td>VECTOR</td><td>1,360 mm (53.5 in)</td><td>900 mm (35.4 in)</td><td>2,110 mm (83.1 in)</td></tr>
+<tr><td>Yoga mat</td><td>1,830 mm (72 in)</td><td>610 mm (24 in)</td><td>-</td></tr></tbody></table></div>
+<ul><li>Ballet bars go on when the reformers are folded and come off before they open.</li><li>Yoga mats use the common 183 × 61 cm (72 × 24 in) size and are laid out after folding. Count one mat for the instructor.</li><li>VECTOR is shown with a 1.8 × 1.8 m (5.9 × 5.9 ft) exercise space, marked by a dotted line. Some movements need more room.</li><li>Layouts are for reference. Wall material, power outlets, ceiling lights, pipes and actual measurements must be checked before installation.</li><li>Equipment in the 3D view is simplified to show size. Details differ from the actual products.</li></ul></section>
+</main>
+<footer><div class="wrap">ELLASTAR (<span lang="ko">엘라스타</span>) · CEO Hong Ji-young · Business registration no. 871-56-01015 · Unit 110, 1F, Daewon University Business Incubation Center, 316 Daehak-ro, Jecheon-si, Chungcheongbuk-do, Republic of Korea · +82-10-3649-0224<br><a href="/en/">Home</a> · <a href="/en/vector/">VECTOR</a> · <a href="/en/reformer/">Reformer</a> · <a href="/en/privacy.html">Privacy notice</a> · <a href="/planner/" lang="ko">한국어</a></div></footer>
+<div id="toast" role="status" hidden></div>
+<script>
+const IS_TEST=/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+const track=(n,p)=>{if(window.gtag)gtag("event",n,p||{});};
+const $=i=>document.getElementById(i);
+const REF={w:870,open:2832,fold:670,bar:730,h:2200,hf:2480},VEC={w:900,d:1360,h:2110},MAT={w:610,d:1830},ZONE=1800,PY=3305785;
+const NAME={ref:"Reformer",vec:"VECTOR",door:"Door",win:"Window",box:"Pillar",mat:"Yoga mat"},WN=["Top","Right","Bottom","Left"];
+let nid=1,sel=null,S={W:8000,D:6000,H:2700,gap:800,aisle:800,mg:300,nofix:[0,0,0,0],items:[{id:nid++,t:"door",wall:2,u:4000,w:900}]};
+const len=w=>w%2?S.D:S.W, clamp=(v,a,b)=>b<a?(a+b)/2:Math.min(b,Math.max(a,v));
+const strip=(w,a,b,d,o=0)=>w===0?{x:a,y:o,w:b-a,h:d}:w===2?{x:a,y:S.D-o-d,w:b-a,h:d}:w===1?{x:S.W-o-d,y:a,w:d,h:b-a}:{x:o,y:a,w:d,h:b-a};
+const isRW=i=>i.t==="ref"||i.t==="door"||i.t==="win";
+const width=i=>i.t==="ref"?REF.w:i.t==="vec"?VEC.w:i.t==="mat"?MAT.w:i.w;
+function rect(i,f=i.f){
+  if(isRW(i)){const w=width(i);return strip(i.wall,i.u-w/2,i.u+w/2,i.t==="ref"?(f?(i.b?REF.bar:REF.fold):REF.open):90);}
+  const a=width(i),b=i.t==="vec"?VEC.d:i.t==="mat"?MAT.d:i.d,w=i.r%2?b:a,h=i.r%2?a:b;return{x:i.x-w/2,y:i.y-h/2,w,h};}
+const hit=(a,b,e=1)=>a.x+a.w>b.x+e&&b.x+b.w>a.x+e&&a.y+a.h>b.y+e&&b.y+b.h>a.y+e;
+const pads=(i,g)=>strip(i.wall,i.u-REF.w/2-g,i.u+REF.w/2+g,REF.open);       
+const foot=i=>strip(i.wall,Math.max(0,i.u-REF.w/2-S.gap/2),Math.min(len(i.wall),i.u+REF.w/2+S.gap/2),S.aisle,REF.open);
+const swing=i=>strip(i.wall,i.u-i.w/2,i.u+i.w/2,i.w);                         
+function zone(i){const f=(ZONE-VEC.d)/2,dx=[0,-f,0,f][i.r],dy=[f,0,-f,0][i.r];return{x:clamp(i.x+dx-ZONE/2,0,S.W-ZONE),y:clamp(i.y+dy-ZONE/2,0,S.D-ZONE),w:ZONE,h:ZONE};}
+const inRoom=r=>r.x>=-1&&r.y>=-1&&r.x+r.w<=S.W+1&&r.y+r.h<=S.D+1;
+function fit(i){if(isRW(i)){const w=width(i);i.u=clamp(i.u,w/2,len(i.wall)-w/2);}else{const r=rect(i);i.x=clamp(i.x,r.w/2,S.W-r.w/2);i.y=clamp(i.y,r.h/2,S.D-r.h/2);}return i;}
+function check(){
+  const bad=new Map(),out=[],add=(lv,k,m,...its)=>{its.forEach(i=>{if(bad.get(i.id)!=="bad")bad.set(i.id,lv);});let o=out.find(x=>x.k===k);if(!o)out.push(o={k,lv,m,n:0});o.n++;};
+  const A=S.items,refs=A.filter(i=>i.t==="ref"),vecs=A.filter(i=>i.t==="vec"),solid=A.filter(i=>i.t==="ref"||i.t==="vec"||i.t==="box"),full=i=>rect(i,false);
+  solid.forEach((a,x)=>{if(!inRoom(full(a)))add("bad","room","Some equipment does not fit inside the room.",a);
+    solid.slice(x+1).forEach(b=>{if(a.t==="box"&&b.t==="box")return;if(hit(full(a),full(b)))add("bad","hit","Some items overlap.",a,b);});
+    A.forEach(d=>{if(d.t==="door"&&a.t!=="box"&&hit(full(a),swing(d)))add("bad","door","Equipment is blocking a door.",a);});});
+  const mats=A.filter(i=>i.t==="mat"),now=solid.map(i=>[i,rect(i)]),mr=mats.map(i=>rect(i));
+  mats.forEach((a,x)=>{const r=mr[x],e={x:r.x-S.mg/2,y:r.y-S.mg/2,w:r.w+S.mg,h:r.h+S.mg};
+    if(!inRoom(r))add("bad","room","Some equipment does not fit inside the room.",a);
+    now.forEach(([b,q])=>{if(hit(r,q))add("bad","mat","A yoga mat overlaps equipment. Fold the reformers or move the mat.",a,b);});
+    A.forEach(d=>{if(d.t==="door"&&hit(r,swing(d)))add("bad","mdoor","A yoga mat is in front of a door.",a);});
+    mats.slice(x+1).forEach((b,y)=>{const q=mr[x+1+y];if(hit(r,q))add("bad","mm","Yoga mats overlap.",a,b);else if(hit(e,{x:q.x-S.mg/2,y:q.y-S.mg/2,w:q.w+S.mg,h:q.h+S.mg}))add("warn","mg",`Some yoga mats are closer than ${S.mg/10} cm.`,a,b);});});
+  refs.forEach((a,x)=>{
+    if(S.nofix[a.wall])add("bad","fix","A reformer is on a wall marked as unable to hold it.",a);
+    if(A.some(w=>w.t==="win"&&w.wall===a.wall&&Math.abs(w.u-a.u)<(w.w+REF.w)/2-1))add("bad","win","A reformer cannot be fixed over a window.",a);
+    refs.slice(x+1).forEach(b=>{if(!hit(full(a),full(b))&&hit(pads(a,S.gap/2),pads(b,S.gap/2)))add("warn","gap",`Side clearance is less than ${S.gap/10} cm in places.`,a,b);});
+    solid.forEach(b=>{if(b.t==="box"&&!hit(full(a),full(b))&&hit(pads(a,S.gap),full(b)))add("warn","post",`A pillar is closer than ${S.gap/10} cm to a reformer.`,a,b);});
+    if(solid.some(b=>b!==a&&!hit(full(a),full(b))&&hit(foot(a),full(b)))||!inRoom(foot(a)))add("warn","aisle",`The front aisle is narrower than ${S.aisle/10} cm in places.`,a);});
+  vecs.forEach((a,x)=>{const z=zone(a);if(solid.some(b=>b!==a&&!hit(full(a),full(b))&&hit(z,full(b)))||vecs.slice(x+1).some(b=>hit(z,zone(b))))add("warn","zone","The VECTOR exercise space (dotted line) overlaps other equipment.",a);});
+  if(refs.length&&S.H<REF.h)add("bad","h1","The ceiling is lower than the reformer (2.2 m).",...refs);
+  else if(refs.length&&S.H<REF.hf)add("warn","h2","The ceiling may be too low to fold the reformer fully. Folding needs 2.48 m.",...refs);
+  if(vecs.length&&S.H<VEC.h)add("bad","h3","The ceiling is lower than VECTOR (2.11 m).",...vecs);
+  return{bad,out};}
+function okRef(c,list){const r=rect(c,false),p=pads(c,S.gap/2),f=foot(c);if(!inRoom(r)||!inRoom(f)||S.nofix[c.wall])return false;
+  for(const o of list){
+    if(o.t==="win"){if(o.wall===c.wall&&Math.abs(o.u-c.u)<(o.w+REF.w)/2)return false;continue;}
+    if(o.t==="door"){if(hit(r,swing(o)))return false;continue;}
+    const q=rect(o,false);if(hit(r,q)||hit(f,q)||(o.t==="box"&&hit(pads(c,S.gap),q)))return false;
+    if(o.t==="ref"&&(hit(foot(o),r)||hit(p,pads(o,S.gap/2))))return false;
+    if(o.t==="vec"&&hit(r,zone(o)))return false;}
+  return true;}
+const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
+const nw=l=>new Set(l.map(c=>c.wall)).size;
+function fillOnce(keep,order,rev,start){const got=[];
+  for(const w of order){const L=len(w);for(let k=REF.w/2+S.gap/2+(start?start[w]:0);k<=L-REF.w/2-S.gap/2+1;){const c={t:"ref",wall:w,u:rev?L-k:k};if(okRef(c,[...keep,...got])){got.push(c);k+=REF.w+S.gap;}else k+=50;}}
+  return got;}
+function autoRef(){const keep=S.items.filter(i=>i.t!=="ref"),g0=S.gap,P4=perms([0,1,2,3].filter(w=>!S.nofix[w])),end=performance.now()+1200;let best=[];
+  const take=g=>{if(g.length>best.length||(g.length===best.length&&nw(g)<nw(best)))best=g;};
+  if(S.H>=REF.h)for(const g of[g0,...Array.from({length:12},(_,k)=>300+k*100).filter(x=>x>g0)]){S.gap=g;let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+    for(const p of P4)for(const rev of[0,1])if(performance.now()<end)take(fillOnce(keep,p,rev));
+    for(let t=0;t<40&&performance.now()<end;t++)take(fillOnce(keep,P4[Math.floor(rnd()*P4.length)],rnd()<.5,[0,1,2,3].map(()=>Math.floor(rnd()*75)*50)));}
+  S.gap=g0;
+  const f=folded(),b=f&&barred();S.items=[...keep,...best.map(c=>({id:nid++,f,b,...c}))];return best.length;}
+function autoVec(){const keep=S.items.filter(i=>i.t!=="vec"),got=[],R=keep.filter(i=>i.t!=="win").map(i=>i.t==="door"?swing(i):rect(i,false)),F=keep.filter(i=>i.t==="ref").map(foot);
+  if(S.H>=VEC.h)for(let y=0;y+ZONE<=S.D;y+=100)for(let x=0;x+ZONE<=S.W;){const z={x,y,w:ZONE,h:ZONE},b=[...R,...F,...got].find(o=>hit(z,o));if(b)x=Math.max(x+100,Math.ceil((b.x+b.w)/100)*100);else{got.push(z);x+=ZONE;}}
+  S.items=[...keep,...got.map(z=>({id:nid++,t:"vec",r:0,x:z.x+ZONE/2,y:z.y+VEC.d/2}))];return got.length;}
+const MAXMAT=150;
+function autoMat(){S.items.forEach(i=>{if(i.t==="ref")i.f=true;});const keep=S.items.filter(i=>i.t!=="mat"),g=S.mg,R=keep.filter(i=>i.t!=="win").map(i=>i.t==="door"?swing(i):rect(i));let best=[],br=0;
+  for(const r of[0,1])for(const oy of[0,150,300]){const w=(r?MAT.d:MAT.w)+g,h=(r?MAT.w:MAT.d)+g,got=[];
+    for(let y=oy;y+h<=S.D+1&&got.length<MAXMAT;y+=50)for(let x=0;x+w<=S.W+1&&got.length<MAXMAT;){const z={x,y,w,h};let b=null;for(const o of R)if(hit(z,o)){b=o;break;}if(!b)for(let k=got.length-1;k>=0;k--)if(hit(z,got[k])){b=got[k];break;}
+      if(b)x=Math.max(x+50,Math.ceil((b.x+b.w)/50)*50);else{got.push(z);x+=w;}}
+    if(got.length>best.length){best=got;br=r;}}
+  if(best.length)for(const[k,s,L]of[["x","w",S.W],["y","h",S.D]]){const a=Math.min(...best.map(z=>z[k])),b=Math.max(...best.map(z=>z[k]+z[s])),d=Math.round((L-a-b)/2);const mv=best.map(z=>({...z,[k]:z[k]+d}));if(mv.every(z=>!R.some(o=>hit(z,o))))best=mv;}
+  S.items=[...keep,...best.map(z=>({id:nid++,t:"mat",r:br,x:z.x+z.w/2,y:z.y+z.h/2}))];return best.length;}
+const folded=()=>{const r=S.items.filter(i=>i.t==="ref");return r.length?r.every(i=>i.f):$("fc").getAttribute("aria-pressed")==="true";};
+const barred=()=>{const r=S.items.filter(i=>i.t==="ref");return r.length>0&&r.every(i=>i.b);};
+function encode(){const n=Math.round;return"1~"+[S.W,S.D,S.H,S.gap,S.aisle,S.nofix.map(Number).join(""),S.mg].join("_")+"~"+S.items.map(i=>i.t==="ref"?["r",i.wall,n(i.u),i.b?2:+!!i.f]:i.t==="vec"?["v",n(i.x),n(i.y),i.r]:i.t==="mat"?["m",n(i.x),n(i.y),i.r]:i.t==="box"?["b",n(i.x),n(i.y),i.r,i.w,i.d]:[i.t[0],i.wall,n(i.u),i.w]).map(a=>a.join("_")).join("~");}
+function decode(h){try{const p=h.split("~");if(p[0]!=="1"||p.length>320)return null;const b=p[1].split("_"),N=(v,a,c)=>{v=Number(v);if(!Number.isFinite(v))throw 0;return Math.min(c,Math.max(a,Math.round(v)));};
+  if(!/^[01]{4}$/.test(b[5]))return null;
+  const s={W:N(b[0],2000,30000),D:N(b[1],2000,30000),H:N(b[2],2000,6000),gap:N(b[3],200,2000),aisle:N(b[4],400,3000),mg:b[6]===undefined?300:N(b[6],0,2000),nofix:[...b[5]].map(Number),items:[]};
+  for(const q of p.slice(2)){if(!q)continue;const a=q.split("_"),id=nid++;
+    if(a[0]==="r")s.items.push({id,t:"ref",wall:N(a[1],0,3),u:N(a[2],0,30000),f:a[3]==="1"||a[3]==="2",b:a[3]==="2"});
+    else if(a[0]==="v")s.items.push({id,t:"vec",x:N(a[1],0,30000),y:N(a[2],0,30000),r:N(a[3],0,3)});
+    else if(a[0]==="m")s.items.push({id,t:"mat",x:N(a[1],0,30000),y:N(a[2],0,30000),r:N(a[3],0,3)});
+    else if(a[0]==="b")s.items.push({id,t:"box",x:N(a[1],0,30000),y:N(a[2],0,30000),r:N(a[3],0,3),w:N(a[4],100,10000),d:N(a[5],100,10000)});
+    else if(a[0]==="d"||a[0]==="w")s.items.push({id,t:a[0]==="d"?"door":"win",wall:N(a[1],0,3),u:N(a[2],0,30000),w:N(a[3],300,10000)});}
+  return s;}catch(e){return null;}}
+let unit=10,three=null,mode="2d",drag=null;
+const E=(r,a="")=>`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" ${a}/>`;
+function planSvg(chk){
+  const el=$("plan"),cw=el.clientWidth||600,ch=el.clientHeight||400;unit=Math.max((S.W+0)/(cw-84),S.D/(ch-76));
+  const vw=cw*unit,vh=ch*unit,ox=-(vw-S.W)/2-8*unit,oy=-(vh-S.D)/2-6*unit;el.setAttribute("viewBox",`${ox} ${oy} ${vw} ${vh}`);
+  const px=n=>n*unit,fs=px(12);let h=E({x:0,y:0,w:S.W,h:S.D},`fill="var(--bg)"`);
+  let grid="";for(let x=1000;x<S.W;x+=1000)grid+=`M${x} 0V${S.D}`;for(let y=1000;y<S.D;y+=1000)grid+=`M0 ${y}H${S.W}`;h+=`<path d="${grid}" stroke="var(--line)" stroke-width="${px(1)}"/>`;
+  const t=px(7);for(let w=0;w<4;w++)h+=E(strip(w,-t,len(w)+t,t,-t),`fill="${S.nofix[w]?"var(--vec)":"var(--fg)"}" ${S.nofix[w]?`stroke="var(--vec-line)" stroke-width="${px(1)}"`:""}`);
+  const order={door:0,win:0,mat:.5,box:1,ref:2,vec:3};
+  for(const i of[...S.items].sort((a,b)=>order[a.t]-order[b.t])){
+    const r=rect(i),st=chk.bad.get(i.id),line=st==="bad"?"var(--bad)":st==="warn"?"var(--warn)":null,cx=r.x+r.w/2,cy=r.y+r.h/2;let g="";
+    if(i.t==="ref"){const dir=i.wall,a=i.u-REF.w/2,b=i.u+REF.w/2;
+      if(i.f)g+=E(rect(i,false),`fill="none" stroke="var(--muted)" stroke-width="${px(1)}" stroke-dasharray="${px(4)} ${px(4)}"`);
+      g+=E(r,`rx="${px(2)}" fill="var(--wood)" stroke="${line||"var(--wood-line)"}" stroke-width="${px(line?2.5:1.2)}"`);
+      if(!i.f){g+=E(strip(dir,a+90,b-90,REF.open-760,700),`rx="60" fill="var(--mat)"`);g+=E(strip(dir,a+230,a+330,80,1480),`fill="var(--wood)"`)+E(strip(dir,b-330,b-230,80,1480),`fill="var(--wood)"`);}
+      g+=E(strip(dir,a+20,a+80,60,320),`fill="var(--mat)"`)+E(strip(dir,b-80,b-20,60,320),`fill="var(--mat)"`);
+      if(i.b)g+=E(strip(dir,a+15,a+50,360,340),`fill="var(--muted)"`)+E(strip(dir,b-50,b-15,360,340),`fill="var(--muted)"`)+E(strip(dir,a-10,b+10,46,677),`rx="20" fill="var(--accent)"`);
+    }else if(i.t==="vec"){g+=E(zone(i),`fill="var(--vec)" fill-opacity=".25" stroke="var(--vec-line)" stroke-width="${px(1)}" stroke-dasharray="${px(4)} ${px(4)}"`);
+      g+=`<g transform="translate(${i.x} ${i.y}) rotate(${i.r*90})"><rect x="-450" y="-680" width="900" height="1360" rx="60" fill="var(--vec)" stroke="${line||"var(--vec-line)"}" stroke-width="${px(line?2.5:1.2)}"/><path d="M-140 -175L-420 655M140 -175L420 655M-140 -175L-270 -640M140 -175L270 -640" stroke="var(--vec-line)" stroke-width="50"/><rect x="-215" y="-290" width="430" height="200" fill="var(--vec-line)"/></g>`;
+    }else if(i.t==="mat")g+=E(r,`rx="40" fill="var(--yoga)" stroke="${line||"var(--yoga-line)"}" stroke-width="${px(line?2.5:1)}"`);
+    else if(i.t==="box")g+=E(r,`fill="var(--line)" stroke="var(--muted)" stroke-width="${px(1.2)}"`);
+    else if(i.t==="door")g+=E(swing(i),`fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="${px(1)}" stroke-dasharray="${px(3)} ${px(3)}"`)+E(strip(i.wall,i.u-i.w/2,i.u+i.w/2,t,-t),`fill="var(--accent)"`);
+    else g+=E(strip(i.wall,i.u-i.w/2,i.u+i.w/2,px(22),-t),`fill="transparent"`)+E(strip(i.wall,i.u-i.w/2,i.u+i.w/2,t*1.4,-t),`fill="var(--vec)" stroke="var(--vec-line)" stroke-width="${px(1.5)}"`);
+    const hr=i.t==="door"?swing(i):r;
+    if(i.t!=="ref"&&i.t!=="vec"&&i.t!=="mat"&&hr.w>px(26))g+=`<text x="${hr.x+hr.w/2}" y="${hr.y+hr.h/2}" font-size="${px(11)}" text-anchor="middle" dominant-baseline="middle" fill="var(--fg)">${i.t==="box"?"Pillar":i.t==="door"?"Door":""}</text>`;
+    g+=E({x:hr.x-px(3),y:hr.y-px(3),w:hr.w+px(6),h:hr.h+px(6)},`class="hl" fill="none" rx="${px(4)}" stroke="none" stroke-width="${px(3)}"`);
+    h+=`<g class="it${i.id===sel?" sel":""}" data-id="${i.id}" tabindex="0" role="button" aria-pressed="${i.id===sel}" aria-label="${NAME[i.t]}${st?", needs checking":""}">${g}</g>`;}
+  h+=`<g font-size="${fs}" fill="var(--muted)" text-anchor="middle"><text x="${S.W/2}" y="${S.D+px(26)}">${(S.W/1e3).toFixed(1)}m</text><text transform="translate(${-px(20)} ${S.D/2}) rotate(-90)">${(S.D/1e3).toFixed(1)}m</text></g>`;
+  const fid=document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".it");const keep=fid&&fid.dataset.id;el.innerHTML=h;if(keep){const q=el.querySelector(`[data-id="${keep}"]`);if(q)q.focus({preventScroll:true});}}
+const pyf=a=>(a/1e6).toFixed(1)+" m² ("+Math.round(a/92903.04)+" sq ft)";
+function panel(){const i=S.items.find(x=>x.id===sel),p=$("sel");if(!i){p.innerHTML=`<span class="hint" style="margin:0">${mode==="2d"?"Select an item to rotate or remove it.":"Drag to turn, pinch or scroll to zoom. Move equipment in the floor plan."}</span>`;return;}
+  p.innerHTML=`<strong>${NAME[i.t]}</strong>`+(i.t==="door"||i.t==="win"||i.t==="box"?`<label>Width (cm)<input type="number" data-sz="w" value="${i.w/10}" min="10" max="1000" step="5"></label>`:"")+(i.t==="box"?`<label>Depth (cm)<input type="number" data-sz="d" value="${i.d/10}" min="10" max="1000" step="5"></label>`:"")+(i.t==="ref"?`<button data-do="fold">${i.f?"Open this one":"Fold this one"}</button><button data-do="bar">${i.b?"Remove ballet bar":"Attach ballet bar"}</button>`:"")+`<button data-do="rot">${isRW(i)?"Next wall":"Rotate"}</button><button data-do="del">Remove</button>`;}
+function render(o={}){
+  S.items.forEach(fit);const chk=check(),room=S.W*S.D,area=f=>S.items.reduce((s,i)=>i.t==="ref"||i.t==="vec"||i.t==="box"?s+(r=>r.w*r.h)(rect(i,f)):s,0),n=t=>S.items.filter(i=>i.t===t).length;
+  if(mode==="2d")planSvg(chk);else if(three)three.update(S,rect);
+  if(!o.keepPanel)panel();
+  $("nR").textContent=n("ref");$("nV").textContent=n("vec");$("nM").textContent=n("mat");$("mm").setAttribute("aria-pressed",n("mat")>0);$("mm").textContent=n("mat")?"Remove mats":"Lay out yoga mats";$("py").textContent=`· ${pyf(room)}`;
+  const a=Math.max(0,room-area(false)),b=Math.max(0,room-area(true));$("fO").textContent=pyf(a);$("fC").textContent=pyf(b)+(b>a+1e4?`, +${(+(b/1e6).toFixed(1)-+(a/1e6).toFixed(1)).toFixed(1)} m²`:"");$("mO").style.width=a/room*100+"%";$("mC").style.width=b/room*100+"%";
+  const iss=chk.out.sort((x,y)=>x.lv<y.lv?-1:1).map(x=>`<li class="${x.lv}">${x.m}</li>`).join("")||(n("ref")+n("vec")+n("mat")?`<li class="ok">Nothing overlaps at the clearances you set. Safety is checked separately before installation.</li>`:"");if($("issues").innerHTML!==iss)$("issues").innerHTML=iss;
+  const f=folded();$("fo").setAttribute("aria-pressed",!f);$("fc").setAttribute("aria-pressed",f);const bb=barred();$("bb").setAttribute("aria-pressed",bb);$("bb").textContent=bb?"Remove ballet bars":"Attach ballet bars";
+  if(!o.drag)try{history.replaceState(null,"",location.pathname+location.search+"#"+encode());}catch(e){}}
+function syncInputs(){$("W").value=S.W/1e3;$("D").value=S.D/1e3;$("H").value=S.H/1e3;$("gap").value=S.gap/10;$("aisle").value=S.aisle/10;$("mg").value=S.mg/10;$("walls").innerHTML=WN.map((n,i)=>`<label><input type="checkbox" data-w="${i}" ${S.nofix[i]?"checked":""}>${n} wall</label>`).join("");}
+let tt;function toast(m){$("toast").textContent=m;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,3500);}
+const isRoom=i=>i.t==="door"||i.t==="win"||i.t==="box";
+let auto={ref:false,vec:false,mat:false};const touched=()=>{auto={ref:false,vec:false,mat:false};};
+const noMat=()=>{S.items=S.items.filter(i=>i.t!=="mat");};
+function refill(){if(auto.mat)noMat();if(auto.vec)S.items=S.items.filter(i=>i.t!=="vec");if(auto.ref)autoRef();if(auto.vec)autoVec();if(auto.mat)autoMat();}
+for(const[k,a,b,q,nm]of[["W",2,30,1e3,"Width"],["D",2,30,1e3,"Depth"],["H",2,6,1e3,"Ceiling height"],["gap",20,200,10,"Side clearance"],["aisle",40,300,10,"Front aisle"],["mg",0,200,10,"Gap between mats"]])$(k).addEventListener("change",()=>{const v=parseFloat($(k).value),e=$("dimErr");
+  if(!(v>=a&&v<=b)){e.textContent=`${nm} must be between ${a} and ${b}.`;e.hidden=false;$(k).value=S[k]/q;return;}e.hidden=true;S[k]=Math.round(v*q);refill();render();});
+$("walls").addEventListener("change",e=>{S.nofix[+e.target.dataset.w]=+e.target.checked;refill();render();});
+$("autoRef").onclick=()=>{const m=auto.mat;if(m)noMat();const n=autoRef();auto={ref:true,vec:false,mat:m};if(m)autoMat();sel=null;render();track("planner_auto",{type:"ref",count:n});toast(n?`Placed ${n} reformer${n===1?"":"s"}.`:"No reformer fits with these settings.");};
+$("autoVec").onclick=()=>{const m=auto.mat;if(m)noMat();const n=autoVec();auto.vec=true;if(m)autoMat();sel=null;render();track("planner_auto",{type:"vec",count:n});toast(n?`Placed ${n} VECTOR unit${n===1?"":"s"}.`:"There is no room left for VECTOR.");};
+$("clear").onclick=()=>{touched();S.items=S.items.filter(i=>i.t!=="ref"&&i.t!=="vec"&&i.t!=="mat");sel=null;render();};
+function spot(t){const isAuto=o=>(o.t==="ref"&&auto.ref)||(o.t==="vec"&&auto.vec)||(o.t==="mat"&&auto.mat);
+  const L=t==="door"||t==="win"||t==="box"?S.items.filter(o=>!isAuto(o)):S.items;if(t==="ref"){for(let w=0;w<4;w++)for(let u=REF.w/2+S.gap/2;u<=len(w)-REF.w/2;u+=50){const c={t,wall:w,u};if(okRef(c,L))return c;}return{t,wall:Math.max(0,S.nofix.indexOf(0)),u:S.W/2};}
+  if(t==="door"||t==="win"){const w=t==="door"?900:1500;for(const wall of[2,1,3,0])for(let u=w/2+100;u<=len(wall)-w/2;u+=100){const c={t,wall,u,w},r=t==="door"?swing(c):strip(wall,u-w/2,u+w/2,100);if(!L.some(o=>hit(r,o.t==="door"?swing(o):rect(o,false))))return c;}return{t,wall:2,u:S.W/2,w};}
+  if(t==="mat"){const R=L.filter(o=>o.t!=="win").map(o=>o.t==="door"?swing(o):rect(o)),g=S.mg/2;for(const r of[0,1]){const w=r?MAT.d:MAT.w,h=r?MAT.w:MAT.d;for(let y=0;y+h<=S.D;y+=100)for(let x=0;x+w<=S.W;x+=100)if(!R.some(o=>hit({x:x-g,y:y-g,w:w+g*2,h:h+g*2},o)))return{t,r,x:x+w/2,y:y+h/2};}return{t,r:0,x:S.W/2,y:S.D/2};}
+  const c={t,x:S.W/2,y:S.D/2,r:0,...(t==="box"?{w:500,d:500}:{})},z=t==="vec"?ZONE:500,R=L.map(o=>o.t==="vec"?zone(o):o.t==="door"?swing(o):rect(o,false));
+  for(let y=0;y+z<=S.D;y+=100)for(let x=0;x+z<=S.W;x+=100){if(!R.some(o=>hit({x,y,w:z,h:z},o))){c.x=x+z/2;c.y=y+(t==="vec"?VEC.d/2:z/2);return c;}}return c;}
+document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{if(S.items.length>=300)return toast("You cannot add any more items.");const t=b.dataset.add,room=t==="door"||t==="win"||t==="box";if(!room)touched();const i={id:nid++,...(t==="ref"&&folded()?{f:true,b:barred()}:{f:false}),...spot(t)};S.items.push(i);sel=i.id;if(room)refill();if(mode==="3d")show("2d");sel=i.id;render();track("planner_add",{type:t});
+  if(room)toast(`${NAME[t]} added. Drag it into place in the plan.`);const v=P.getBoundingClientRect();if(v.top>innerHeight*.6||v.bottom<80)document.querySelector(".stage").scrollIntoView({behavior:"instant"});});
+const setFold=f=>{$("fo").setAttribute("aria-pressed",!f);$("fc").setAttribute("aria-pressed",f);const m=!f&&S.items.some(i=>i.t==="mat")&&S.items.some(i=>i.t==="ref");if(m){noMat();auto.mat=false;sel=null;toast("Mats removed and reformers opened.");}S.items.forEach(i=>{if(i.t==="ref"){i.f=f;if(!f)i.b=false;}});render();};$("fo").onclick=()=>setFold(false);$("fc").onclick=()=>{setFold(true);track("planner_fold");};
+$("mm").onclick=()=>{if(S.items.some(i=>i.t==="mat")){noMat();auto.mat=false;sel=null;render();return;}const was=S.items.some(i=>i.t==="ref"&&!i.f),n=autoMat();auto.mat=n>0;sel=null;render();track("planner_mat",{count:n});toast(n?`${was?"Reformers folded. ":""}Laid out ${n} mat${n===1?"":"s"}.`:"There is no room for mats.");};
+$("bb").onclick=()=>{const r=S.items.filter(i=>i.t==="ref"),on=!barred();if(!r.length)return toast("Add a reformer first.");const was=r.some(i=>!i.f);r.forEach(i=>{i.b=on;if(on)i.f=true;});render();if(on&&was)toast("Reformers folded and ballet bars attached.");track("planner_barre",{on});};
+function act(k){const i=S.items.find(x=>x.id===sel);if(!i)return;const room=isRoom(i);if(!room&&(k==="del"||k==="rot"))touched();if(k==="del"){S.items=S.items.filter(x=>x!==i);sel=null;}else if(k==="fold"){i.f=!i.f;if(!i.f){i.b=false;const q=rect(i,false);S.items=S.items.filter(m=>m.t!=="mat"||!hit(rect(m),q));auto.mat=false;}}else if(k==="bar"){i.b=!i.b;if(i.b)i.f=true;}else if(k==="rot"){if(isRW(i)){const q=i.u/len(i.wall);i.wall=(i.wall+1)%4;i.u=q*len(i.wall);}else i.r=(i.r+1)%4;}if(room){S.items.forEach(fit);refill();}render();}
+$("sel").addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(b)act(b.dataset.do);});
+$("sel").addEventListener("change",e=>{const k=e.target.dataset.sz,i=S.items.find(x=>x.id===sel);if(!k||!i)return;const v=parseFloat(e.target.value);if(v>=10&&v<=1000){i[k]=Math.round(v*10);fit(i);refill();}render();});
+const pt=e=>{const m=$("plan").getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return p;};
+const wd=p=>[p.y,S.W-p.x,S.D-p.y,p.x];
+const P=$("plan");
+P.addEventListener("pointerdown",e=>{const g=e.target.closest(".it");if(!g){if(sel){sel=null;render();}return;}const i=S.items.find(x=>x.id===+g.dataset.id),p=pt(e);e.preventDefault();sel=i.id;
+  drag={i,id:e.pointerId,s:p,d0:isRW(i)?wd(p)[i.wall]:0,off:isRW(i)?(i.wall%2?p.y:p.x)-i.u:{x:p.x-i.x,y:p.y-i.y},go:false};P.setPointerCapture(e.pointerId);render({drag:1});});
+P.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;const p=pt(e),i=drag.i,g=v=>Math.round(v/50)*50;if(!drag.go&&Math.hypot(p.x-drag.s.x,p.y-drag.s.y)<5*unit)return;drag.go=true;if(!isRoom(i))touched();
+  if(isRW(i)){const d=wd(p),m=d.indexOf(Math.min(...d)),a=(i.wall%2?p.y:p.x)-drag.off,h=width(i)/2,over=Math.max(h-a,a-len(i.wall)+h);
+    if(m!==i.wall&&(d[i.wall]-drag.d0>1000||over>300)&&d[m]<d[i.wall]-200){i.wall=m;drag.off=0;drag.d0=Math.min(d[m],600);}i.u=g((i.wall%2?p.y:p.x)-drag.off);}
+  else{i.x=g(p.x-drag.off.x);i.y=g(p.y-drag.off.y);}render({drag:1,keepPanel:1});});
+const end=e=>{if(drag&&e.pointerId===drag.id){if(drag.go&&isRoom(drag.i)){fit(drag.i);refill();}drag=null;render();}};P.addEventListener("pointerup",end);P.addEventListener("pointercancel",end);
+P.addEventListener("focusin",e=>{const g=e.target.closest(".it");if(g&&!drag&&+g.dataset.id!==sel){sel=+g.dataset.id;panel();}});
+P.addEventListener("keydown",e=>{const i=S.items.find(x=>x.id===sel),k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!i)return;if(k){e.preventDefault();const room=isRoom(i);if(!room)touched();if(isRW(i))i.u+=100*(i.wall%2?k[1]:k[0]);else{i.x+=100*k[0];i.y+=100*k[1];}if(room){fit(i);refill();}render();}else if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();act("del");}else if(e.key==="r"||e.key==="Enter"){e.preventDefault();act("rot");}});
+async function show(m){if(m==="3d"&&!three){try{const L=await import("/planner/planner3d.js?v=7");$("three").hidden=false;three=L.create($("three"),"/assets/ellastar-logo.png");}catch(e){$("three").hidden=true;toast("The 3D view cannot open on this device.");return;}track("planner_3d");}
+  mode=m;$("three").hidden=$("cam").hidden=m!=="3d";P.style.visibility=m==="3d"?"hidden":"";$("v2").setAttribute("aria-pressed",m==="2d");$("v3").setAttribute("aria-pressed",m==="3d");sel=null;render();if(three&&m==="3d")three.size();}
+$("v2").onclick=()=>show("2d");$("v3").onclick=()=>show("3d");$("cam").onclick=e=>{const c=e.target.dataset.cam;if(c)three.view(c);};
+async function copy(){render();const n=t=>S.items.filter(i=>i.t===t).length,txt=`[Studio layout, reference only] ${S.W/1e3} × ${S.D/1e3} m, ceiling ${S.H/1e3} m / reformers ${n("ref")}, VECTOR ${n("vec")}, yoga mats ${n("mat")}\n${location.href}`;
+  try{await navigator.clipboard.writeText(txt);return true;}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.append(a);a.select();const k=document.execCommand("copy");a.remove();return k;}}
+$("copy").onclick=async()=>{toast(await copy()?"Layout link copied.":"Could not copy. Please copy the address from your browser.");track("planner_copy");};
+$("ask").onclick=()=>{render();try{sessionStorage.setItem("en-layout",location.href);}catch(e){}track("cta_inquiry",{place:"en_planner"});const r=S.items.some(i=>i.t==="ref"),v=S.items.some(i=>i.t==="vec");location.href="/en/?product="+(r&&v?"both":v?"vector":"reformer")+"#inquiry";};
+$("wa").onclick=()=>{render();const n=t=>S.items.filter(i=>i.t===t).length;track("whatsapp_click",{place:"en_planner"});window.open("https://wa.me/821036490224?text="+encodeURIComponent(`Hello ELLASTAR, here is my studio layout: ${S.W/1e3} × ${S.D/1e3} m, ceiling ${S.H/1e3} m, reformers ${n("ref")}, VECTOR ${n("vec")}.\n${location.href}`),"_blank","noopener");};
+new ResizeObserver(()=>{if(mode==="2d"&&!drag)render({keepPanel:1});}).observe(P.parentElement);
+addEventListener("hashchange",()=>{const s=decode(location.hash.slice(1));if(s){S=s;touched();sel=null;syncInputs();render();}});
+const init=decode(location.hash.slice(1));if(init)S=init;else{autoRef();auto.ref=true;}
+if(init&&/[?&]auto=1/.test(location.search)){auto.ref=true;const q=new URLSearchParams(location.search);q.delete("auto");history.replaceState(null,"",location.pathname+(q.size||q.toString()?"?"+q:"")+location.hash);}
+syncInputs();render();
+</script>
+<script src="/en/en.js?v=20261226a"></script>
+<script src="/engagement.js?v=94d9ee80" defer></script>
+</body></html>

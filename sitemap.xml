@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ellastar.co.kr/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://ellastar.co.kr/vector/</loc><lastmod>2026-12-05</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://ellastar.co.kr/</loc><xhtml:link rel="alternate" hreflang="ko" href="https://ellastar.co.kr/"/><xhtml:link rel="alternate" hreflang="en" href="https://ellastar.co.kr/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://ellastar.co.kr/en/"/><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ellastar.co.kr/en/</loc><xhtml:link rel="alternate" hreflang="ko" href="https://ellastar.co.kr/"/><xhtml:link rel="alternate" hreflang="en" href="https://ellastar.co.kr/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://ellastar.co.kr/en/"/><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ellastar.co.kr/vector/</loc><xhtml:link rel="alternate" hreflang="ko" href="https://ellastar.co.kr/vector/"/><xhtml:link rel="alternate" hreflang="en" href="https://ellastar.co.kr/en/vector/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://ellastar.co.kr/en/vector/"/><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ellastar.co.kr/en/vector/</loc><xhtml:link rel="alternate" hreflang="ko" href="https://ellastar.co.kr/vector/"/><xhtml:link rel="alternate" hreflang="en" href="https://ellastar.co.kr/en/vector/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://ellastar.co.kr/en/vector/"/><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ellastar.co.kr/planner/</loc><xhtml:link rel="alternate" hreflang="ko" href="https://ellastar.co.kr/planner/"/><xhtml:link rel="alternate" hreflang="en" href="https://ellastar.co.kr/en/planner/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://ellastar.co.kr/en/planner/"/><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ellastar.co.kr/en/planner/</loc><xhtml:link rel="alternate" hreflang="ko" href="https://ellastar.co.kr/planner/"/><xhtml:link rel="alternate" hreflang="en" href="https://ellastar.co.kr/en/planner/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://ellastar.co.kr/en/planner/"/><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://ellastar.co.kr/en/reformer/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://ellastar.co.kr/calculator/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://ellastar.co.kr/planner/</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
