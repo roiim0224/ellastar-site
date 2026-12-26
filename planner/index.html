@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>스튜디오 배치해 보기 | 엘라스타</title>
+<meta name="description" content="스튜디오 크기를 넣고 엘라스타 리포머와 벡터를 직접 놓아 보세요. 몇 대쯤 들어가는지, 접으면 공간이 얼마나 남는지 미리 살펴볼 수 있습니다.">
+<link rel="canonical" href="https://ellastar.co.kr/planner/">
+<meta property="og:title" content="우리 스튜디오에 몇 대 들어갈까요? | 엘라스타">
+<meta property="og:description" content="스튜디오 크기를 넣고 엘라스타 리포머와 벡터를 직접 놓아 보세요. 몇 대쯤 들어가는지, 접으면 공간이 얼마나 남는지 미리 살펴볼 수 있습니다.">
+<meta property="og:image" content="https://ellastar.co.kr/assets/reformer-film-poster.jpg">
+<meta property="og:url" content="https://ellastar.co.kr/planner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="엘라스타 ELLASTAR">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f6f6f4;--surface:#fff;--surface-2:#efefec;--line:#dedcd6;--fg:#1b1b1d;--muted:#5f5f66;--accent:#c9412f;--accent-soft:#fbe9e6;--ok:#1f7a4d;--ok-soft:#dff1e7;--warn:#8a5a00;--warn-soft:#fff0cc;--bad:#b0362f;--bad-soft:#f8e1df;--wood:#e3c48f;--wood-line:#8d6529;--mat:#3a3a40;--vec:#cfe0ea;--vec-line:#38637b;--yoga:#a9c4b4;--yoga-line:#3f6a55;--f:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121214;--surface:#1b1b1f;--surface-2:#24242a;--line:#3b3b44;--fg:#ececef;--muted:#a9a9b3;--accent:#d9503d;--accent-soft:#3a1d19;--ok:#5cc08c;--ok-soft:#163527;--warn:#f0c25c;--warn-soft:#3b2e10;--bad:#ec7a70;--bad-soft:#3d1d1b;--wood:#a98650;--wood-line:#e6c48c;--mat:#17171a;--vec:#2f5468;--vec-line:#a9d3e8;--yoga:#3d5f50;--yoga-line:#a5d0ba;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--f);word-break:keep-all;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}.top img{height:20px;display:block}.top .dk{display:none}
+@media (prefers-color-scheme:dark){.top .lt{display:none}.top .dk{display:block}}
+.top a.k{font-size:14px;font-weight:700;color:var(--accent);text-decoration:none;padding:10px 0}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.3;margin:28px 0 6px;letter-spacing:-.02em;text-wrap:balance}
+.lead{margin:0 0 20px;color:var(--muted)}
+.steps{list-style:none;counter-reset:s;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 20px;font-size:14px;color:var(--muted)}.steps li{counter-increment:s;position:relative;padding-left:34px}.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}.steps b{display:block;color:var(--fg);font-size:15px}
+.guide{margin-bottom:20px;padding:12px 16px}.guide dl{margin:10px 0 4px;display:grid;grid-template-columns:170px 1fr;gap:8px 16px;font-size:14px}.guide dt{font-weight:600}.guide dd{margin:0;color:var(--muted)}
+.app{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start}
+.side{display:grid;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:16px;margin:0 0 10px}
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+label{font-size:13px;color:var(--muted);display:block}
+input[type=number]{width:100%;min-height:44px;font:600 16px var(--f);padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);margin-top:3px;font-variant-numeric:tabular-nums}
+button,.btn{font:600 14px/1.3 var(--f);min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:hover{border-color:var(--muted)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pri{background:var(--accent);border-color:var(--accent);color:#fff}.kakao{background:#fee500;border-color:#fee500;color:#191919}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sp{margin-top:8px}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}.ref-note{margin:0;padding:0 16px 14px}
+details summary{cursor:pointer;font-weight:600;font-size:15px;min-height:28px}
+.walls{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}.walls label{display:flex;gap:8px;align-items:center;min-height:40px;font-size:14px;color:var(--fg)}.walls input{width:19px;height:19px;accent-color:var(--accent)}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tg[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}
+.bar .seg:first-child{margin-right:auto}.seg{display:inline-flex;background:var(--surface-2);border-radius:10px;padding:3px}.seg button{border:0;background:none;min-height:40px;padding:6px 14px;color:var(--muted)}.seg button[aria-pressed=true]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px #0003}
+.view{position:relative;height:min(64vh,620px);min-height:380px}
+#plan{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+#three{position:absolute;inset:0;touch-action:none}#three canvas{display:block}
+.cam{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}
+.it{cursor:grab;touch-action:none;outline:none}.it:focus-visible .hl,.it.sel .hl{stroke:var(--accent)}
+.sel-panel{border-top:1px solid var(--line);padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:65px}
+.sel-panel strong{margin-right:auto}.sel-panel label{display:flex;align-items:center;gap:6px}.sel-panel input{width:84px;margin:0}
+.res{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;padding:16px;border-top:1px solid var(--line)}
+.cnt{display:flex;gap:20px}.cnt b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}.cnt span{font-size:13px;color:var(--muted)}
+.free{font-size:16px}.free b{font-variant-numeric:tabular-nums}
+.meter{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden;margin:3px 0 7px}.meter i{display:block;height:100%;background:var(--ok);transition:width .3s}
+#issues{list-style:none;margin:0;padding:0 16px 14px;display:grid;gap:6px;font-size:14px}#issues li{padding:8px 12px;border-radius:9px}
+#issues .bad{background:var(--bad-soft);color:var(--bad)}#issues .warn{background:var(--warn-soft);color:var(--warn)}#issues .ok{background:var(--ok-soft);color:var(--ok)}
+.cta{padding:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cta p{margin:0;flex:1 1 240px;font-size:14px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}.tw{overflow-x:auto}
+.note{margin:20px 0 44px}.note li{margin:4px 0}.note ul{padding-left:20px;font-size:14px;color:var(--muted);margin:12px 0 0}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;font-size:13px;color:var(--muted)}footer a{color:inherit}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:11px 18px;border-radius:10px;font-size:14px;z-index:9;max-width:92vw}
+@media (max-width:860px){.wrap{padding:0 14px}.app{grid-template-columns:minmax(0,1fr)}.side{display:contents}.c-room{order:1}.c-auto{order:2}.stage{order:3}.c-add{order:4}.steps{grid-template-columns:1fr}.guide dl{grid-template-columns:1fr;gap:2px}.guide dd{margin-bottom:10px}.view{height:350px;min-height:0}.res{grid-template-columns:1fr}.cta p{flex-basis:100%}.cta button{flex:1}h1{margin-top:20px}.bar{justify-content:center}.bar .seg:first-child{margin-right:0}.bar .tg{flex:1 1 40%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/" aria-label="ELLASTAR 첫 페이지"><img class="lt" src="../assets/ellastar-logo.png" alt="ELLASTAR"><img class="dk" src="../assets/ellastar-logo_white.png" alt="ELLASTAR"></a><a class="k" data-kakao href="https://pf.kakao.com/_XlxhWX/chat" target="_blank" rel="noopener">카톡 상담</a></div></header>
+<main class="wrap">
+<h1>우리 스튜디오에 몇 대 들어갈까요?</h1>
+<p class="lead">크기를 넣고 기구를 끌어서 놓아 보세요. 수업할 때와 접었을 때를 모두 볼 수 있습니다.</p>
+<ol class="steps"><li><b>방 만들기</b> 크기를 넣고 문, 창문, 기둥을 놓습니다.</li><li><b>기구 채우기</b> 자동으로 채우거나 직접 놓습니다.</li><li><b>접어 보기</b> 접기, 발레바, 요가 매트를 눌러 비교합니다.</li></ol>
+<details class="card guide"><summary>자세한 사용법</summary><dl>
+<dt>옮기기</dt><dd>평면도에서 손가락이나 마우스로 끕니다. 리포머, 문, 창문은 벽을 따라 움직입니다. 다른 벽으로 옮기려면 그쪽으로 끌거나 “다음 벽으로”를 누르세요.</dd>
+<dt>돌리기, 빼기, 크기</dt><dd>도면에서 하나를 누르면 바로 아래에 버튼과 크기 칸이 나옵니다.</dd>
+<dt>자동 배치</dt><dd>방 크기, 문, 기둥, 간격을 바꾸면 기구가 다시 채워집니다. 기구를 직접 옮긴 뒤에는 그대로 두니, 다시 채우려면 “리포머 채우기”를 누르세요. 자동 배치는 한 가지 예이며, 최대 대수가 아닐 수 있습니다.</dd>
+<dt>리포머 옆 간격, 앞 통로</dt><dd>옆 간격은 리포머와 리포머, 리포머와 기둥 사이에 비워 두는 폭입니다. 벽과는 그 절반을 띄웁니다. 앞 통로는 펼친 리포머 끝에서 앞쪽으로 비워 두는 길입니다. 처음 값은 예시이며 안전 기준이 아닙니다. 수업 방식에 맞게 바꾸세요.</dd>
+<dt>색과 점선</dt><dd>빨간 테두리는 겹치거나 막힌 곳, 노란 테두리는 간격이 좁은 곳입니다. 점선은 리포머를 펼칠 자리와 벡터 운동 공간입니다.</dd>
+<dt>3D</dt><dd>끌면 돌아가고, 두 손가락이나 휠로 확대합니다. “눈높이”를 누르면 방 안에 선 것처럼 보입니다.</dd>
+<dt>상담</dt><dd>“복사하고 카톡 상담”을 누른 뒤 채팅창에 붙여넣으면 같은 배치를 보며 상담할 수 있습니다.</dd></dl></details>
+<div class="app">
+<div class="side">
+  <section class="card c-room"><h2>1. 방 만들기 <span id="py" style="font-weight:500;color:var(--muted)"></span></h2>
+    <div class="dims"><label>가로 (m)<input type="number" id="W" min="2" max="30" step="0.1" inputmode="decimal"></label><label>세로 (m)<input type="number" id="D" min="2" max="30" step="0.1" inputmode="decimal"></label><label>천장 (m)<input type="number" id="H" min="2" max="6" step="0.05" inputmode="decimal"></label></div>
+    <p class="hint" id="dimErr" role="alert" style="color:var(--bad)" hidden></p>
+    <div class="three" style="margin-top:12px"><button data-add="door">+ 문</button><button data-add="win">+ 창문</button><button data-add="box">+ 기둥</button></div>
+    <p class="hint">도면에서 끌어 옮기고, 누르면 크기를 바꿀 수 있습니다. 안내데스크나 수납장은 기둥으로 넣으세요.</p>
+    <details style="margin-top:12px"><summary>고정할 수 없는 벽 표시</summary>
+    <p class="hint">리포머는 벽에 고정합니다. 전면 유리처럼 고정할 수 없는 벽을 표시해 주세요.</p>
+    <div class="walls" id="walls"></div></details></section>
+  <section class="card c-auto"><h2>2. 기구 채우기</h2>
+    <div class="two" style="margin-bottom:12px"><label>리포머 옆 간격 (cm)<input type="number" id="gap" min="20" max="200" step="5" inputmode="numeric"></label><label>리포머 앞 통로 (cm)<input type="number" id="aisle" min="40" max="300" step="5" inputmode="numeric"></label></div>
+    <button class="pri" id="autoRef" style="width:100%">리포머 채우기</button>
+    <button class="sp" id="autoVec" style="width:100%">남는 자리에 벡터 채우기</button>
+    <label style="margin-top:12px">요가 매트 사이 (cm)<input type="number" id="mg" min="0" max="200" step="5" inputmode="numeric"></label></section>
+  <section class="card c-add"><h2>기구 직접 놓기</h2>
+    <div class="three"><button data-add="ref">+ 리포머</button><button data-add="vec">+ 벡터</button><button data-add="mat">+ 매트</button></div>
+    <button class="sp" id="clear" style="width:100%">기구 모두 빼기</button></section>
+</div>
+<section class="stage" aria-label="배치 화면">
+  <div class="bar"><div class="seg" role="group" aria-label="보기"><button id="v2" aria-pressed="true">평면도</button><button id="v3" aria-pressed="false">3D</button></div>
+  <div class="seg" role="group" aria-label="리포머 상태"><button id="fo" aria-pressed="true">펼치기</button><button id="fc" aria-pressed="false">접기</button></div><button id="bb" class="tg" aria-pressed="false">발레바 달기</button><button id="mm" class="tg" aria-pressed="false">요가 매트 깔기</button></div>
+  <div class="view"><svg id="plan" role="group" aria-label="스튜디오 평면도"></svg><div id="three" hidden></div><div class="cam" id="cam" hidden><button data-cam="top">위에서</button><button data-cam="eye">눈높이</button></div></div>
+  <div class="sel-panel" id="sel"></div>
+  <div class="res"><div class="cnt"><div><b id="nR">0대</b><span>리포머</span></div><div><b id="nV">0대</b><span>벡터</span></div><div><b id="nM">0장</b><span>요가 매트</span></div></div>
+    <div class="free"><div>펼쳤을 때 빈 바닥 <b id="fO"></b></div><div class="meter"><i id="mO"></i></div><div>접었을 때 빈 바닥 <b id="fC"></b></div><div class="meter"><i id="mC"></i></div></div></div>
+  <p class="hint ref-note">참고용 배치입니다. 실제 설치 대수는 벽 상태와 현장 치수를 확인한 뒤 정해집니다.</p>
+  <ul id="issues" aria-live="polite"></ul>
+  <div class="cta"><p>배치 링크를 보내 주시면 같은 화면을 보며 상담해 드립니다.</p><button id="copy">배치 링크 복사</button><button class="kakao" id="ask">복사하고 카톡 상담</button></div>
+</section>
+</div>
+<section class="card note"><h2>계산에 쓴 크기</h2><div class="tw"><table><thead><tr><th>기구</th><th>길이</th><th>폭</th><th>높이</th></tr></thead><tbody>
+<tr><td>리포머, 펼쳤을 때</td><td>2,832mm</td><td>870mm</td><td>2,200mm</td></tr>
+<tr><td>리포머, 접었을 때</td><td>약 670mm</td><td>870mm</td><td>2,480mm</td></tr>
+<tr><td>리포머, 접고 발레바를 달았을 때</td><td>약 730mm</td><td>890mm</td><td>2,480mm</td></tr>
+<tr><td>벡터</td><td>1,360mm</td><td>900mm</td><td>2,110mm</td></tr>
+<tr><td>요가 매트</td><td>1,830mm</td><td>610mm</td><td>-</td></tr></tbody></table></div>
+<ul><li>발레바는 리포머를 접었을 때 달고, 펼치기 전에 뗍니다.</li><li>요가 매트는 널리 쓰는 183×61cm 크기이며, 리포머를 접은 뒤에 깝니다. 강사 자리도 매트 1장으로 셉니다.</li><li>벡터는 운동 공간을 1평(1.8×1.8m)으로 잡고 점선으로 표시합니다. 동작에 따라 더 넓은 자리가 필요할 수 있습니다.</li><li>참고용 배치입니다. 벽 재질, 콘센트, 천장 조명과 배관, 실제 치수는 설치 전에 확인합니다.</li><li>3D 화면의 기구는 크기를 보기 위한 단순 모형으로, 실제 제품과 세부 모양이 다릅니다.</li></ul></section>
+</main>
+<footer><div class="wrap">상호 엘라스타 · 대표 홍지영 · 사업자등록번호 871-56-01015 · 통신판매업신고 제2026-충북제천-0239호 · 주소 충북 제천시 대학로 316, 대원대학교 창업보육센터 1층 110호 · 문의 010-3649-0224<br><a href="../privacy.html">개인정보처리방침</a></div></footer>
+<div id="toast" role="status" hidden></div>
+<script>
+const IS_TEST=/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+const GA_ID="G-ST0T6DT1GY";
+function gaCamp(){try{var q=new URLSearchParams(location.search),f=q.get("from");if(!f||!/^[A-Za-z0-9_-]{1,40}$/.test(f)||q.get("utm_source"))return;var M={v:["youtube","video"],yt:["youtube","video"],nv:["naver","cpc"],meta:["meta","paid_social"],ig:["instagram","social"],dm:["direct_message","dm"]},m=M[f.split("_")[0]]||["from_link","link"];q.set("utm_source",m[0]);q.set("utm_medium",m[1]);q.set("utm_campaign",f);history.replaceState(history.state,"",location.pathname+"?"+q.toString()+location.hash)}catch(e){}}
+if(GA_ID&&!IS_TEST){const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gaCamp();gtag("config",GA_ID);}
+const track=(n,p)=>{if(window.gtag)gtag("event",n,p||{});};
+const $=i=>document.getElementById(i);
+// ── 크기(mm)
+const REF={w:870,open:2832,fold:670,bar:730,h:2200,hf:2480},VEC={w:900,d:1360,h:2110},MAT={w:610,d:1830},ZONE=1800,PY=3305785;
+const NAME={ref:"리포머",vec:"벡터",door:"문",win:"창문",box:"기둥",mat:"요가 매트"},WN=["위쪽","오른쪽","아래쪽","왼쪽"];
+let nid=1,sel=null,S={W:8000,D:6000,H:2700,gap:800,aisle:800,mg:300,nofix:[0,0,0,0],items:[{id:nid++,t:"door",wall:2,u:4000,w:900}]};
+const len=w=>w%2?S.D:S.W, clamp=(v,a,b)=>b<a?(a+b)/2:Math.min(b,Math.max(a,v));
+const strip=(w,a,b,d,o=0)=>w===0?{x:a,y:o,w:b-a,h:d}:w===2?{x:a,y:S.D-o-d,w:b-a,h:d}:w===1?{x:S.W-o-d,y:a,w:d,h:b-a}:{x:o,y:a,w:d,h:b-a};
+const isRW=i=>i.t==="ref"||i.t==="door"||i.t==="win";
+const width=i=>i.t==="ref"?REF.w:i.t==="vec"?VEC.w:i.t==="mat"?MAT.w:i.w;
+function rect(i,f=i.f){
+  if(isRW(i)){const w=width(i);return strip(i.wall,i.u-w/2,i.u+w/2,i.t==="ref"?(f?(i.b?REF.bar:REF.fold):REF.open):90);}
+  const a=width(i),b=i.t==="vec"?VEC.d:i.t==="mat"?MAT.d:i.d,w=i.r%2?b:a,h=i.r%2?a:b;return{x:i.x-w/2,y:i.y-h/2,w,h};}
+const hit=(a,b,e=1)=>a.x+a.w>b.x+e&&b.x+b.w>a.x+e&&a.y+a.h>b.y+e&&b.y+b.h>a.y+e;
+const pads=(i,g)=>strip(i.wall,i.u-REF.w/2-g,i.u+REF.w/2+g,REF.open);        // 옆 간격
+// 발끝 통로: 옆 간격 절반까지 넓게 잡아, 줄지어 놓았을 때 통로가 끊기지 않게 한다
+const foot=i=>strip(i.wall,Math.max(0,i.u-REF.w/2-S.gap/2),Math.min(len(i.wall),i.u+REF.w/2+S.gap/2),S.aisle,REF.open);
+const swing=i=>strip(i.wall,i.u-i.w/2,i.u+i.w/2,i.w);                          // 문 여는 자리
+// 벡터 운동 공간: 앞쪽으로 넓게, 벽 밖으로 나가지 않게 밀어 넣음
+function zone(i){const f=(ZONE-VEC.d)/2,dx=[0,-f,0,f][i.r],dy=[f,0,-f,0][i.r];return{x:clamp(i.x+dx-ZONE/2,0,S.W-ZONE),y:clamp(i.y+dy-ZONE/2,0,S.D-ZONE),w:ZONE,h:ZONE};}
+const inRoom=r=>r.x>=-1&&r.y>=-1&&r.x+r.w<=S.W+1&&r.y+r.h<=S.D+1;
+function fit(i){if(isRW(i)){const w=width(i);i.u=clamp(i.u,w/2,len(i.wall)-w/2);}else{const r=rect(i);i.x=clamp(i.x,r.w/2,S.W-r.w/2);i.y=clamp(i.y,r.h/2,S.D-r.h/2);}return i;}
+// 문제 확인: 접혀 있어도 펼쳤을 때 기준으로 본다
+function check(){
+  const bad=new Map(),out=[],add=(lv,k,m,...its)=>{its.forEach(i=>{if(bad.get(i.id)!=="bad")bad.set(i.id,lv);});let o=out.find(x=>x.k===k);if(!o)out.push(o={k,lv,m,n:0});o.n++;};
+  const A=S.items,refs=A.filter(i=>i.t==="ref"),vecs=A.filter(i=>i.t==="vec"),solid=A.filter(i=>i.t==="ref"||i.t==="vec"||i.t==="box"),full=i=>rect(i,false);
+  solid.forEach((a,x)=>{if(!inRoom(full(a)))add("bad","room","방 밖으로 나가는 기구가 있습니다. 방 크기에 비해 기구가 큽니다.",a);
+    solid.slice(x+1).forEach(b=>{if(a.t==="box"&&b.t==="box")return;if(hit(full(a),full(b)))add("bad","hit","서로 겹치는 자리가 있습니다.",a,b);});
+    A.forEach(d=>{if(d.t==="door"&&a.t!=="box"&&hit(full(a),swing(d)))add("bad","door","문 앞을 막는 기구가 있습니다.",a);});});
+  // 매트는 지금 보이는 상태(접힘·펼침)를 기준으로 본다
+  const mats=A.filter(i=>i.t==="mat"),now=solid.map(i=>[i,rect(i)]),mr=mats.map(i=>rect(i));
+  mats.forEach((a,x)=>{const r=mr[x],e={x:r.x-S.mg/2,y:r.y-S.mg/2,w:r.w+S.mg,h:r.h+S.mg};
+    if(!inRoom(r))add("bad","room","방 밖으로 나가는 기구가 있습니다. 방 크기에 비해 기구가 큽니다.",a);
+    now.forEach(([b,q])=>{if(hit(r,q))add("bad","mat","요가 매트가 기구와 겹칩니다. 리포머를 접거나 매트를 옮겨 주세요.",a,b);});
+    A.forEach(d=>{if(d.t==="door"&&hit(r,swing(d)))add("bad","mdoor","문 앞에 놓인 요가 매트가 있습니다.",a);});
+    mats.slice(x+1).forEach((b,y)=>{const q=mr[x+1+y];if(hit(r,q))add("bad","mm","요가 매트끼리 겹칩니다.",a,b);else if(hit(e,{x:q.x-S.mg/2,y:q.y-S.mg/2,w:q.w+S.mg,h:q.h+S.mg}))add("warn","mg",`요가 매트 사이가 ${S.mg/10}cm보다 좁은 곳이 있습니다.`,a,b);});});
+  refs.forEach((a,x)=>{
+    if(S.nofix[a.wall])add("bad","fix","고정할 수 없는 벽에 놓인 리포머가 있습니다.",a);
+    if(A.some(w=>w.t==="win"&&w.wall===a.wall&&Math.abs(w.u-a.u)<(w.w+REF.w)/2-1))add("bad","win","창문 자리에는 리포머를 고정할 수 없습니다.",a);
+    refs.slice(x+1).forEach(b=>{if(!hit(full(a),full(b))&&hit(pads(a,S.gap/2),pads(b,S.gap/2)))add("warn","gap",`리포머 옆 간격이 ${S.gap/10}cm보다 좁은 곳이 있습니다.`,a,b);});
+    solid.forEach(b=>{if(b.t==="box"&&!hit(full(a),full(b))&&hit(pads(a,S.gap),full(b)))add("warn","post",`기둥과 리포머 사이가 ${S.gap/10}cm보다 좁은 곳이 있습니다.`,a,b);});
+    if(solid.some(b=>b!==a&&!hit(full(a),full(b))&&hit(foot(a),full(b)))||!inRoom(foot(a)))add("warn","aisle",`리포머 앞 통로가 ${S.aisle/10}cm보다 좁은 곳이 있습니다.`,a);});
+  vecs.forEach((a,x)=>{const z=zone(a);if(solid.some(b=>b!==a&&!hit(full(a),full(b))&&hit(z,full(b)))||vecs.slice(x+1).some(b=>hit(z,zone(b))))add("warn","zone","벡터 운동 공간(점선)이 다른 기구와 겹칩니다.",a);});
+  if(refs.length&&S.H<REF.h)add("bad","h1","천장이 리포머 높이(2.2m)보다 낮습니다.",...refs);
+  else if(refs.length&&S.H<REF.hf)add("warn","h2","천장이 낮아 리포머를 끝까지 접지 못할 수 있습니다. 접을 때 높이 2.48m가 필요합니다.",...refs);
+  if(vecs.length&&S.H<VEC.h)add("bad","h3","천장이 벡터 높이(2.11m)보다 낮습니다.",...vecs);
+  return{bad,out};}
+// ── 자동 배치: 벽 순서와 방향을 바꿔 가며 채운 뒤 가장 많은 배치를 고른다
+function okRef(c,list){const r=rect(c,false),p=pads(c,S.gap/2),f=foot(c);if(!inRoom(r)||!inRoom(f)||S.nofix[c.wall])return false;
+  for(const o of list){
+    if(o.t==="win"){if(o.wall===c.wall&&Math.abs(o.u-c.u)<(o.w+REF.w)/2)return false;continue;}
+    if(o.t==="door"){if(hit(r,swing(o)))return false;continue;}
+    const q=rect(o,false);if(hit(r,q)||hit(f,q)||(o.t==="box"&&hit(pads(c,S.gap),q)))return false;
+    if(o.t==="ref"&&(hit(foot(o),r)||hit(p,pads(o,S.gap/2))))return false;
+    if(o.t==="vec"&&hit(r,zone(o)))return false;}
+  return true;}
+const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
+const nw=l=>new Set(l.map(c=>c.wall)).size;
+function fillOnce(keep,order,rev,start){const got=[];
+  for(const w of order){const L=len(w);for(let k=REF.w/2+S.gap/2+(start?start[w]:0);k<=L-REF.w/2-S.gap/2+1;){const c={t:"ref",wall:w,u:rev?L-k:k};if(okRef(c,[...keep,...got])){got.push(c);k+=REF.w+S.gap;}else k+=50;}}
+  return got;}
+// 넓은 간격에서 찾은 배치는 좁은 간격에서도 쓸 수 있으므로 함께 비교한다(간격을 넓혔더니 대수가 느는 일을 막음). 난수는 고정이라 결과가 늘 같다.
+function autoRef(){const keep=S.items.filter(i=>i.t!=="ref"),g0=S.gap,P4=perms([0,1,2,3].filter(w=>!S.nofix[w])),end=performance.now()+1200;let best=[];
+  const take=g=>{if(g.length>best.length||(g.length===best.length&&nw(g)<nw(best)))best=g;};
+  if(S.H>=REF.h)for(const g of[g0,...Array.from({length:12},(_,k)=>300+k*100).filter(x=>x>g0)]){S.gap=g;let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+    for(const p of P4)for(const rev of[0,1])if(performance.now()<end)take(fillOnce(keep,p,rev));
+    for(let t=0;t<40&&performance.now()<end;t++)take(fillOnce(keep,P4[Math.floor(rnd()*P4.length)],rnd()<.5,[0,1,2,3].map(()=>Math.floor(rnd()*75)*50)));}
+  S.gap=g0;
+  const f=folded(),b=f&&barred();S.items=[...keep,...best.map(c=>({id:nid++,f,b,...c}))];return best.length;}
+function autoVec(){const keep=S.items.filter(i=>i.t!=="vec"),got=[],R=keep.filter(i=>i.t!=="win").map(i=>i.t==="door"?swing(i):rect(i,false)),F=keep.filter(i=>i.t==="ref").map(foot);
+  if(S.H>=VEC.h)for(let y=0;y+ZONE<=S.D;y+=100)for(let x=0;x+ZONE<=S.W;){const z={x,y,w:ZONE,h:ZONE},b=[...R,...F,...got].find(o=>hit(z,o));if(b)x=Math.max(x+100,Math.ceil((b.x+b.w)/100)*100);else{got.push(z);x+=ZONE;}}
+  S.items=[...keep,...got.map(z=>({id:nid++,t:"vec",r:0,x:z.x+ZONE/2,y:z.y+VEC.d/2}))];return got.length;}
+// 요가 매트: 리포머를 접은 뒤 남는 바닥에 깐다. 가로·세로 방향을 모두 해 보고 더 많이 깔리는 쪽을 쓴다.
+const MAXMAT=150;
+function autoMat(){S.items.forEach(i=>{if(i.t==="ref")i.f=true;});const keep=S.items.filter(i=>i.t!=="mat"),g=S.mg,R=keep.filter(i=>i.t!=="win").map(i=>i.t==="door"?swing(i):rect(i));let best=[],br=0;
+  for(const r of[0,1])for(const oy of[0,150,300]){const w=(r?MAT.d:MAT.w)+g,h=(r?MAT.w:MAT.d)+g,got=[];
+    for(let y=oy;y+h<=S.D+1&&got.length<MAXMAT;y+=50)for(let x=0;x+w<=S.W+1&&got.length<MAXMAT;){const z={x,y,w,h};let b=null;for(const o of R)if(hit(z,o)){b=o;break;}if(!b)for(let k=got.length-1;k>=0;k--)if(hit(z,got[k])){b=got[k];break;}
+      if(b)x=Math.max(x+50,Math.ceil((b.x+b.w)/50)*50);else{got.push(z);x+=w;}}
+    if(got.length>best.length){best=got;br=r;}}
+  // 한쪽으로 몰리지 않게 가운데로 옮긴다(걸리는 것이 없을 때만)
+  if(best.length)for(const[k,s,L]of[["x","w",S.W],["y","h",S.D]]){const a=Math.min(...best.map(z=>z[k])),b=Math.max(...best.map(z=>z[k]+z[s])),d=Math.round((L-a-b)/2);const mv=best.map(z=>({...z,[k]:z[k]+d}));if(mv.every(z=>!R.some(o=>hit(z,o))))best=mv;}
+  S.items=[...keep,...best.map(z=>({id:nid++,t:"mat",r:br,x:z.x+z.w/2,y:z.y+z.h/2}))];return best.length;}
+const folded=()=>{const r=S.items.filter(i=>i.t==="ref");return r.length?r.every(i=>i.f):$("fc").getAttribute("aria-pressed")==="true";};
+const barred=()=>{const r=S.items.filter(i=>i.t==="ref");return r.length>0&&r.every(i=>i.b);};
+// ── 링크: 배치만 숫자로 담는다(개인정보 없음). 읽을 때 숫자·범위를 검사한다.
+function encode(){const n=Math.round;return"1~"+[S.W,S.D,S.H,S.gap,S.aisle,S.nofix.map(Number).join(""),S.mg].join("_")+"~"+S.items.map(i=>i.t==="ref"?["r",i.wall,n(i.u),i.b?2:+!!i.f]:i.t==="vec"?["v",n(i.x),n(i.y),i.r]:i.t==="mat"?["m",n(i.x),n(i.y),i.r]:i.t==="box"?["b",n(i.x),n(i.y),i.r,i.w,i.d]:[i.t[0],i.wall,n(i.u),i.w]).map(a=>a.join("_")).join("~");}
+function decode(h){try{const p=h.split("~");if(p[0]!=="1"||p.length>320)return null;const b=p[1].split("_"),N=(v,a,c)=>{v=Number(v);if(!Number.isFinite(v))throw 0;return Math.min(c,Math.max(a,Math.round(v)));};
+  if(!/^[01]{4}$/.test(b[5]))return null;
+  const s={W:N(b[0],2000,30000),D:N(b[1],2000,30000),H:N(b[2],2000,6000),gap:N(b[3],200,2000),aisle:N(b[4],400,3000),mg:b[6]===undefined?300:N(b[6],0,2000),nofix:[...b[5]].map(Number),items:[]};
+  for(const q of p.slice(2)){if(!q)continue;const a=q.split("_"),id=nid++;
+    if(a[0]==="r")s.items.push({id,t:"ref",wall:N(a[1],0,3),u:N(a[2],0,30000),f:a[3]==="1"||a[3]==="2",b:a[3]==="2"});
+    else if(a[0]==="v")s.items.push({id,t:"vec",x:N(a[1],0,30000),y:N(a[2],0,30000),r:N(a[3],0,3)});
+    else if(a[0]==="m")s.items.push({id,t:"mat",x:N(a[1],0,30000),y:N(a[2],0,30000),r:N(a[3],0,3)});
+    else if(a[0]==="b")s.items.push({id,t:"box",x:N(a[1],0,30000),y:N(a[2],0,30000),r:N(a[3],0,3),w:N(a[4],100,10000),d:N(a[5],100,10000)});
+    else if(a[0]==="d"||a[0]==="w")s.items.push({id,t:a[0]==="d"?"door":"win",wall:N(a[1],0,3),u:N(a[2],0,30000),w:N(a[3],300,10000)});}
+  return s;}catch(e){return null;}}
+// ── 그리기
+let unit=10,three=null,mode="2d",drag=null;
+const E=(r,a="")=>`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" ${a}/>`;
+function planSvg(chk){
+  const el=$("plan"),cw=el.clientWidth||600,ch=el.clientHeight||400;unit=Math.max((S.W+0)/(cw-84),S.D/(ch-76));
+  const vw=cw*unit,vh=ch*unit,ox=-(vw-S.W)/2-8*unit,oy=-(vh-S.D)/2-6*unit;el.setAttribute("viewBox",`${ox} ${oy} ${vw} ${vh}`);
+  const px=n=>n*unit,fs=px(12);let h=E({x:0,y:0,w:S.W,h:S.D},`fill="var(--bg)"`);
+  let grid="";for(let x=1000;x<S.W;x+=1000)grid+=`M${x} 0V${S.D}`;for(let y=1000;y<S.D;y+=1000)grid+=`M0 ${y}H${S.W}`;h+=`<path d="${grid}" stroke="var(--line)" stroke-width="${px(1)}"/>`;
+  const t=px(7);for(let w=0;w<4;w++)h+=E(strip(w,-t,len(w)+t,t,-t),`fill="${S.nofix[w]?"var(--vec)":"var(--fg)"}" ${S.nofix[w]?`stroke="var(--vec-line)" stroke-width="${px(1)}"`:""}`);
+  const order={door:0,win:0,mat:.5,box:1,ref:2,vec:3};
+  for(const i of[...S.items].sort((a,b)=>order[a.t]-order[b.t])){
+    const r=rect(i),st=chk.bad.get(i.id),line=st==="bad"?"var(--bad)":st==="warn"?"var(--warn)":null,cx=r.x+r.w/2,cy=r.y+r.h/2;let g="";
+    if(i.t==="ref"){const dir=i.wall,a=i.u-REF.w/2,b=i.u+REF.w/2;
+      if(i.f)g+=E(rect(i,false),`fill="none" stroke="var(--muted)" stroke-width="${px(1)}" stroke-dasharray="${px(4)} ${px(4)}"`);
+      g+=E(r,`rx="${px(2)}" fill="var(--wood)" stroke="${line||"var(--wood-line)"}" stroke-width="${px(line?2.5:1.2)}"`);
+      if(!i.f){g+=E(strip(dir,a+90,b-90,REF.open-760,700),`rx="60" fill="var(--mat)"`);g+=E(strip(dir,a+230,a+330,80,1480),`fill="var(--wood)"`)+E(strip(dir,b-330,b-230,80,1480),`fill="var(--wood)"`);}
+      g+=E(strip(dir,a+20,a+80,60,320),`fill="var(--mat)"`)+E(strip(dir,b-80,b-20,60,320),`fill="var(--mat)"`);
+      if(i.b)g+=E(strip(dir,a+15,a+50,360,340),`fill="var(--muted)"`)+E(strip(dir,b-50,b-15,360,340),`fill="var(--muted)"`)+E(strip(dir,a-10,b+10,46,677),`rx="20" fill="var(--accent)"`);
+    }else if(i.t==="vec"){g+=E(zone(i),`fill="var(--vec)" fill-opacity=".25" stroke="var(--vec-line)" stroke-width="${px(1)}" stroke-dasharray="${px(4)} ${px(4)}"`);
+      g+=`<g transform="translate(${i.x} ${i.y}) rotate(${i.r*90})"><rect x="-450" y="-680" width="900" height="1360" rx="60" fill="var(--vec)" stroke="${line||"var(--vec-line)"}" stroke-width="${px(line?2.5:1.2)}"/><path d="M-140 -175L-420 655M140 -175L420 655M-140 -175L-270 -640M140 -175L270 -640" stroke="var(--vec-line)" stroke-width="50"/><rect x="-215" y="-290" width="430" height="200" fill="var(--vec-line)"/></g>`;
+    }else if(i.t==="mat")g+=E(r,`rx="40" fill="var(--yoga)" stroke="${line||"var(--yoga-line)"}" stroke-width="${px(line?2.5:1)}"`);
+    else if(i.t==="box")g+=E(r,`fill="var(--line)" stroke="var(--muted)" stroke-width="${px(1.2)}"`);
+    else if(i.t==="door")g+=E(swing(i),`fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="${px(1)}" stroke-dasharray="${px(3)} ${px(3)}"`)+E(strip(i.wall,i.u-i.w/2,i.u+i.w/2,t,-t),`fill="var(--accent)"`);
+    else g+=E(strip(i.wall,i.u-i.w/2,i.u+i.w/2,px(22),-t),`fill="transparent"`)+E(strip(i.wall,i.u-i.w/2,i.u+i.w/2,t*1.4,-t),`fill="var(--vec)" stroke="var(--vec-line)" stroke-width="${px(1.5)}"`);
+    const hr=i.t==="door"?swing(i):r;
+    if(i.t!=="ref"&&i.t!=="vec"&&i.t!=="mat"&&hr.w>px(26))g+=`<text x="${hr.x+hr.w/2}" y="${hr.y+hr.h/2}" font-size="${px(11)}" text-anchor="middle" dominant-baseline="middle" fill="var(--fg)">${i.t==="box"?"기둥":i.t==="door"?"문":""}</text>`;
+    g+=E({x:hr.x-px(3),y:hr.y-px(3),w:hr.w+px(6),h:hr.h+px(6)},`class="hl" fill="none" rx="${px(4)}" stroke="none" stroke-width="${px(3)}"`);
+    h+=`<g class="it${i.id===sel?" sel":""}" data-id="${i.id}" tabindex="0" role="button" aria-pressed="${i.id===sel}" aria-label="${NAME[i.t]}${st?", 확인 필요":""}">${g}</g>`;}
+  h+=`<g font-size="${fs}" fill="var(--muted)" text-anchor="middle"><text x="${S.W/2}" y="${S.D+px(26)}">${(S.W/1e3).toFixed(1)}m</text><text transform="translate(${-px(20)} ${S.D/2}) rotate(-90)">${(S.D/1e3).toFixed(1)}m</text></g>`;
+  const fid=document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".it");const keep=fid&&fid.dataset.id;el.innerHTML=h;if(keep){const q=el.querySelector(`[data-id="${keep}"]`);if(q)q.focus({preventScroll:true});}}
+const pyf=a=>(a/PY).toFixed(1)+"평";
+function panel(){const i=S.items.find(x=>x.id===sel),p=$("sel");if(!i){p.innerHTML=`<span class="hint" style="margin:0">${mode==="2d"?"기구를 누르면 돌리거나 뺄 수 있습니다.":"끌어서 돌려 보고, 두 손가락이나 휠로 확대하세요. 위치는 평면도에서 옮깁니다."}</span>`;return;}
+  p.innerHTML=`<strong>${NAME[i.t]}</strong>`+(i.t==="door"||i.t==="win"||i.t==="box"?`<label>폭(cm)<input type="number" data-sz="w" value="${i.w/10}" min="10" max="1000" step="5"></label>`:"")+(i.t==="box"?`<label>깊이(cm)<input type="number" data-sz="d" value="${i.d/10}" min="10" max="1000" step="5"></label>`:"")+(i.t==="ref"?`<button data-do="fold">${i.f?"이 기구 펼치기":"이 기구 접기"}</button><button data-do="bar">${i.b?"발레바 떼기":"발레바 달기"}</button>`:"")+`<button data-do="rot">${isRW(i)?"다음 벽으로":"돌리기"}</button><button data-do="del">빼기</button>`;}
+function render(o={}){
+  S.items.forEach(fit);const chk=check(),room=S.W*S.D,area=f=>S.items.reduce((s,i)=>i.t==="ref"||i.t==="vec"||i.t==="box"?s+(r=>r.w*r.h)(rect(i,f)):s,0),n=t=>S.items.filter(i=>i.t===t).length;
+  if(mode==="2d")planSvg(chk);else if(three)three.update(S,rect);
+  if(!o.keepPanel)panel();
+  $("nR").textContent=n("ref")+"대";$("nV").textContent=n("vec")+"대";$("nM").textContent=n("mat")+"장";$("mm").setAttribute("aria-pressed",n("mat")>0);$("mm").textContent=n("mat")?"매트 걷기":"요가 매트 깔기";$("py").textContent=`· ${pyf(room)}`;
+  const a=Math.max(0,room-area(false)),b=Math.max(0,room-area(true));$("fO").textContent=pyf(a);$("fC").textContent=pyf(b)+(b>a+1e4?` (+${(+(b/PY).toFixed(1)-+(a/PY).toFixed(1)).toFixed(1)}평)`:"");$("mO").style.width=a/room*100+"%";$("mC").style.width=b/room*100+"%";
+  const iss=chk.out.sort((x,y)=>x.lv<y.lv?-1:1).map(x=>`<li class="${x.lv}">${x.m}</li>`).join("")||(n("ref")+n("vec")+n("mat")?`<li class="ok">넣은 간격 기준으로 겹치는 곳이 없습니다. 안전 확인은 설치 전에 따로 합니다.</li>`:"");if($("issues").innerHTML!==iss)$("issues").innerHTML=iss;
+  const f=folded();$("fo").setAttribute("aria-pressed",!f);$("fc").setAttribute("aria-pressed",f);const bb=barred();$("bb").setAttribute("aria-pressed",bb);$("bb").textContent=bb?"발레바 떼기":"발레바 달기";
+  if(!o.drag)try{history.replaceState(null,"",location.pathname+location.search+"#"+encode());}catch(e){}}
+function syncInputs(){$("W").value=S.W/1e3;$("D").value=S.D/1e3;$("H").value=S.H/1e3;$("gap").value=S.gap/10;$("aisle").value=S.aisle/10;$("mg").value=S.mg/10;$("walls").innerHTML=WN.map((n,i)=>`<label><input type="checkbox" data-w="${i}" ${S.nofix[i]?"checked":""}>${n} 벽 고정 불가</label>`).join("");}
+let tt;function toast(m){$("toast").textContent=m;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,3500);}
+// ── 입력
+// 자동으로 채운 뒤 손대지 않았다면 크기·간격을 바꿀 때 다시 채운다. 직접 옮긴 배치는 건드리지 않는다.
+const isRoom=i=>i.t==="door"||i.t==="win"||i.t==="box";
+let auto={ref:false,vec:false,mat:false};const touched=()=>{auto={ref:false,vec:false,mat:false};};
+const noMat=()=>{S.items=S.items.filter(i=>i.t!=="mat");};
+function refill(){if(auto.mat)noMat();if(auto.vec)S.items=S.items.filter(i=>i.t!=="vec");if(auto.ref)autoRef();if(auto.vec)autoVec();if(auto.mat)autoMat();}
+for(const[k,a,b,q,nm]of[["W",2,30,1e3,"가로"],["D",2,30,1e3,"세로"],["H",2,6,1e3,"천장"],["gap",20,200,10,"리포머 옆 간격"],["aisle",40,300,10,"리포머 앞 통로"],["mg",0,200,10,"요가 매트 사이"]])$(k).addEventListener("change",()=>{const v=parseFloat($(k).value),e=$("dimErr");
+  if(!(v>=a&&v<=b)){e.textContent=`${nm} 값은 ${a}~${b} 사이로 넣어 주세요.`;e.hidden=false;$(k).value=S[k]/q;return;}e.hidden=true;S[k]=Math.round(v*q);refill();render();});
+$("walls").addEventListener("change",e=>{S.nofix[+e.target.dataset.w]=+e.target.checked;refill();render();});
+$("autoRef").onclick=()=>{const m=auto.mat;if(m)noMat();const n=autoRef();auto={ref:true,vec:false,mat:m};if(m)autoMat();sel=null;render();track("planner_auto",{type:"ref",count:n});toast(n?`리포머 ${n}대를 놓았습니다.`:"지금 조건에서는 리포머를 놓을 자리가 없습니다.");};
+$("autoVec").onclick=()=>{const m=auto.mat;if(m)noMat();const n=autoVec();auto.vec=true;if(m)autoMat();sel=null;render();track("planner_auto",{type:"vec",count:n});toast(n?`벡터 ${n}대를 놓았습니다.`:"벡터를 더 놓을 자리가 없습니다.");};
+$("clear").onclick=()=>{touched();S.items=S.items.filter(i=>i.t!=="ref"&&i.t!=="vec"&&i.t!=="mat");sel=null;render();};
+function spot(t){const isAuto=o=>(o.t==="ref"&&auto.ref)||(o.t==="vec"&&auto.vec)||(o.t==="mat"&&auto.mat); // 비어 있는 자리를 먼저 찾고, 없으면 가운데
+  const L=t==="door"||t==="win"||t==="box"?S.items.filter(o=>!isAuto(o)):S.items;if(t==="ref"){for(let w=0;w<4;w++)for(let u=REF.w/2+S.gap/2;u<=len(w)-REF.w/2;u+=50){const c={t,wall:w,u};if(okRef(c,L))return c;}return{t,wall:Math.max(0,S.nofix.indexOf(0)),u:S.W/2};}
+  if(t==="door"||t==="win"){const w=t==="door"?900:1500;for(const wall of[2,1,3,0])for(let u=w/2+100;u<=len(wall)-w/2;u+=100){const c={t,wall,u,w},r=t==="door"?swing(c):strip(wall,u-w/2,u+w/2,100);if(!L.some(o=>hit(r,o.t==="door"?swing(o):rect(o,false))))return c;}return{t,wall:2,u:S.W/2,w};}
+  if(t==="mat"){const R=L.filter(o=>o.t!=="win").map(o=>o.t==="door"?swing(o):rect(o)),g=S.mg/2;for(const r of[0,1]){const w=r?MAT.d:MAT.w,h=r?MAT.w:MAT.d;for(let y=0;y+h<=S.D;y+=100)for(let x=0;x+w<=S.W;x+=100)if(!R.some(o=>hit({x:x-g,y:y-g,w:w+g*2,h:h+g*2},o)))return{t,r,x:x+w/2,y:y+h/2};}return{t,r:0,x:S.W/2,y:S.D/2};}
+  const c={t,x:S.W/2,y:S.D/2,r:0,...(t==="box"?{w:500,d:500}:{})},z=t==="vec"?ZONE:500,R=L.map(o=>o.t==="vec"?zone(o):o.t==="door"?swing(o):rect(o,false));
+  for(let y=0;y+z<=S.D;y+=100)for(let x=0;x+z<=S.W;x+=100){if(!R.some(o=>hit({x,y,w:z,h:z},o))){c.x=x+z/2;c.y=y+(t==="vec"?VEC.d/2:z/2);return c;}}return c;}
+document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{if(S.items.length>=300)return toast("더 놓을 수 없습니다.");const t=b.dataset.add,room=t==="door"||t==="win"||t==="box";if(!room)touched();const i={id:nid++,...(t==="ref"&&folded()?{f:true,b:barred()}:{f:false}),...spot(t)};S.items.push(i);sel=i.id;if(room)refill();if(mode==="3d")show("2d");sel=i.id;render();track("planner_add",{type:t});
+  if(room)toast(`${NAME[t]}을 놓았습니다. 도면에서 끌어 옮기세요.`);const v=P.getBoundingClientRect();if(v.top>innerHeight*.6||v.bottom<80)document.querySelector(".stage").scrollIntoView({behavior:"instant"});});
+const setFold=f=>{$("fo").setAttribute("aria-pressed",!f);$("fc").setAttribute("aria-pressed",f);const m=!f&&S.items.some(i=>i.t==="mat")&&S.items.some(i=>i.t==="ref");if(m){noMat();auto.mat=false;sel=null;toast("매트를 걷고 리포머를 펼쳤습니다.");}S.items.forEach(i=>{if(i.t==="ref"){i.f=f;if(!f)i.b=false;}});render();};$("fo").onclick=()=>setFold(false);$("fc").onclick=()=>{setFold(true);track("planner_fold");};
+$("mm").onclick=()=>{if(S.items.some(i=>i.t==="mat")){noMat();auto.mat=false;sel=null;render();return;}const was=S.items.some(i=>i.t==="ref"&&!i.f),n=autoMat();auto.mat=n>0;sel=null;render();track("planner_mat",{count:n});toast(n?`${was?"리포머를 접고 ":""}매트 ${n}장을 깔았습니다.`:"매트를 깔 자리가 없습니다.");};
+// 발레바는 접은 상태에서만 단다: 펼쳐져 있으면 먼저 접는다
+$("bb").onclick=()=>{const r=S.items.filter(i=>i.t==="ref"),on=!barred();if(!r.length)return toast("먼저 리포머를 놓아 주세요.");const was=r.some(i=>!i.f);r.forEach(i=>{i.b=on;if(on)i.f=true;});render();if(on&&was)toast("리포머를 접고 발레바를 달았습니다.");track("planner_barre",{on});};
+function act(k){const i=S.items.find(x=>x.id===sel);if(!i)return;const room=isRoom(i);if(!room&&(k==="del"||k==="rot"))touched();if(k==="del"){S.items=S.items.filter(x=>x!==i);sel=null;}else if(k==="fold"){i.f=!i.f;if(!i.f){i.b=false;const q=rect(i,false);S.items=S.items.filter(m=>m.t!=="mat"||!hit(rect(m),q));auto.mat=false;}}else if(k==="bar"){i.b=!i.b;if(i.b)i.f=true;}else if(k==="rot"){if(isRW(i)){const q=i.u/len(i.wall);i.wall=(i.wall+1)%4;i.u=q*len(i.wall);}else i.r=(i.r+1)%4;}if(room){S.items.forEach(fit);refill();}render();}
+$("sel").addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(b)act(b.dataset.do);});
+$("sel").addEventListener("change",e=>{const k=e.target.dataset.sz,i=S.items.find(x=>x.id===sel);if(!k||!i)return;const v=parseFloat(e.target.value);if(v>=10&&v<=1000){i[k]=Math.round(v*10);fit(i);refill();}render();});
+const pt=e=>{const m=$("plan").getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return p;};
+const wd=p=>[p.y,S.W-p.x,S.D-p.y,p.x]; // 네 벽까지 거리
+const P=$("plan");
+P.addEventListener("pointerdown",e=>{const g=e.target.closest(".it");if(!g){if(sel){sel=null;render();}return;}const i=S.items.find(x=>x.id===+g.dataset.id),p=pt(e);e.preventDefault();sel=i.id;
+  drag={i,id:e.pointerId,s:p,d0:isRW(i)?wd(p)[i.wall]:0,off:isRW(i)?(i.wall%2?p.y:p.x)-i.u:{x:p.x-i.x,y:p.y-i.y},go:false};P.setPointerCapture(e.pointerId);render({drag:1});});
+P.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;const p=pt(e),i=drag.i,g=v=>Math.round(v/50)*50;if(!drag.go&&Math.hypot(p.x-drag.s.x,p.y-drag.s.y)<5*unit)return;drag.go=true;if(!isRoom(i))touched();
+  if(isRW(i)){const d=wd(p),m=d.indexOf(Math.min(...d)),a=(i.wall%2?p.y:p.x)-drag.off,h=width(i)/2,over=Math.max(h-a,a-len(i.wall)+h);
+    // 벽에서 1m 넘게 떼거나 벽 끝을 지나칠 때만 가까운 벽으로 옮긴다
+    if(m!==i.wall&&(d[i.wall]-drag.d0>1000||over>300)&&d[m]<d[i.wall]-200){i.wall=m;drag.off=0;drag.d0=Math.min(d[m],600);}i.u=g((i.wall%2?p.y:p.x)-drag.off);}
+  else{i.x=g(p.x-drag.off.x);i.y=g(p.y-drag.off.y);}render({drag:1,keepPanel:1});});
+const end=e=>{if(drag&&e.pointerId===drag.id){if(drag.go&&isRoom(drag.i)){fit(drag.i);refill();}drag=null;render();}};P.addEventListener("pointerup",end);P.addEventListener("pointercancel",end);
+P.addEventListener("focusin",e=>{const g=e.target.closest(".it");if(g&&!drag&&+g.dataset.id!==sel){sel=+g.dataset.id;panel();}});
+P.addEventListener("keydown",e=>{const i=S.items.find(x=>x.id===sel),k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!i)return;if(k){e.preventDefault();const room=isRoom(i);if(!room)touched();if(isRW(i))i.u+=100*(i.wall%2?k[1]:k[0]);else{i.x+=100*k[0];i.y+=100*k[1];}if(room){fit(i);refill();}render();}else if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();act("del");}else if(e.key==="r"||e.key==="Enter"){e.preventDefault();act("rot");}});
+async function show(m){if(m==="3d"&&!three){try{const L=await import("./planner3d.js?v=7");$("three").hidden=false;three=L.create($("three"),"../assets/ellastar-logo.png");}catch(e){$("three").hidden=true;toast("이 기기에서는 3D 화면을 열 수 없습니다.");return;}track("planner_3d");}
+  mode=m;$("three").hidden=$("cam").hidden=m!=="3d";P.style.visibility=m==="3d"?"hidden":"";$("v2").setAttribute("aria-pressed",m==="2d");$("v3").setAttribute("aria-pressed",m==="3d");sel=null;render();if(three&&m==="3d")three.size();}
+$("v2").onclick=()=>show("2d");$("v3").onclick=()=>show("3d");$("cam").onclick=e=>{const c=e.target.dataset.cam;if(c)three.view(c);};
+async function copy(){render();const n=t=>S.items.filter(i=>i.t===t).length,txt=`[스튜디오 배치 · 참고용] ${S.W/1e3}×${S.D/1e3}m, 천장 ${S.H/1e3}m / 리포머 ${n("ref")}대, 벡터 ${n("vec")}대, 요가 매트 ${n("mat")}장\n${location.href}`;
+  try{await navigator.clipboard.writeText(txt);return true;}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.append(a);a.select();const k=document.execCommand("copy");a.remove();return k;}}
+$("copy").onclick=async()=>{toast(await copy()?"배치 링크를 복사했습니다.":"복사하지 못했습니다. 주소창의 주소를 복사해 주세요.");track("planner_copy");};
+$("ask").onclick=()=>{const c=copy();window.open("https://pf.kakao.com/_XlxhWX/chat","_blank","noopener");track("kakao_click",{place:"planner"});c.then(k=>toast(k?"복사했습니다. 카톡 창에 붙여넣어 주세요.":"복사하지 못했습니다. 주소창의 주소를 복사해 주세요."));};
+new ResizeObserver(()=>{if(mode==="2d"&&!drag)render({keepPanel:1});}).observe(P.parentElement);
+addEventListener("hashchange",()=>{const s=decode(location.hash.slice(1));if(s){S=s;touched();sel=null;syncInputs();render();}});
+const init=decode(location.hash.slice(1));if(init)S=init;else{autoRef();auto.ref=true;}syncInputs();render();
+</script>
+<script src="/engagement.js?v=94d9ee80" defer></script>
+</body></html>
