@@ -40,6 +40,6 @@ F.addEventListener("submit",function(e){e.preventDefault();
   var done=function(){enTrack("generate_lead",{form:"export",product:row.product});F.innerHTML='<div class="full" id="i-done" tabindex="-1"><h3>Thank you. We have received your inquiry.</h3><p class="muted" style="margin-top:8px">We will check the product, destination and quantity, then reply to the email address you gave us.</p></div>';$("i-done").focus();};
   if(L){window.__lastRow=row;done();return;}
   var c=new AbortController(),t=setTimeout(function(){c.abort();},12000);
-  fetch(SB,{method:"POST",signal:c.signal,headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json","Content-Profile":"calc",Prefer:"return=minimal"},body:JSON.stringify(row)}).then(function(r){clearTimeout(t);if(!r.ok)throw r.status;done();}).catch(function(){btn.disabled=false;btn.textContent="Send inquiry";$("i-err").textContent="Your inquiry could not be sent. Please try again in a moment, or message us on WhatsApp at +82-10-3649-0224.";});
+  fetch(SB,{method:"POST",signal:c.signal,headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json","Content-Profile":"calc",Prefer:"return=minimal"},body:JSON.stringify(row)}).then(function(r){clearTimeout(t);if(!r.ok)throw r.status;done();}).catch(function(){btn.disabled=false;btn.textContent="Send inquiry";$("i-err").textContent="Your inquiry could not be sent. Please try again in a moment, or message us on WhatsApp at +82-10-2364-4499.";});
 });
 })();

@@ -302,13 +302,13 @@ async function copy(){render();const n=t=>S.items.filter(i=>i.t===t).length,txt=
   try{await navigator.clipboard.writeText(txt);return true;}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.append(a);a.select();const k=document.execCommand("copy");a.remove();return k;}}
 $("copy").onclick=async()=>{toast(await copy()?"Layout link copied.":"Could not copy. Please copy the address from your browser.");track("planner_copy");};
 $("ask").onclick=()=>{render();try{sessionStorage.setItem("en-layout",location.href);}catch(e){}track("cta_inquiry",{place:"en_planner"});const r=S.items.some(i=>i.t==="ref"),v=S.items.some(i=>i.t==="vec");location.href="/en/?product="+(r&&v?"both":v?"vector":"reformer")+"#inquiry";};
-$("wa").onclick=()=>{render();const n=t=>S.items.filter(i=>i.t===t).length;track("whatsapp_click",{place:"en_planner"});window.open("https://wa.me/821036490224?text="+encodeURIComponent(`Hello ELLASTAR, here is my studio layout: ${S.W/1e3} × ${S.D/1e3} m, ceiling ${S.H/1e3} m, reformers ${n("ref")}, VECTOR ${n("vec")}.\n${location.href}`),"_blank","noopener");};
+$("wa").onclick=()=>{render();const n=t=>S.items.filter(i=>i.t===t).length;track("whatsapp_click",{place:"en_planner"});window.open("https://wa.me/821023644499?text="+encodeURIComponent(`Hello ELLASTAR, here is my studio layout: ${S.W/1e3} × ${S.D/1e3} m, ceiling ${S.H/1e3} m, reformers ${n("ref")}, VECTOR ${n("vec")}.\n${location.href}`),"_blank","noopener");};
 new ResizeObserver(()=>{if(mode==="2d"&&!drag)render({keepPanel:1});}).observe(P.parentElement);
 addEventListener("hashchange",()=>{const s=decode(location.hash.slice(1));if(s){S=s;touched();sel=null;syncInputs();render();}});
 const init=decode(location.hash.slice(1));if(init)S=init;else{autoRef();auto.ref=true;}
 if(init&&/[?&]auto=1/.test(location.search)){auto.ref=true;const q=new URLSearchParams(location.search);q.delete("auto");history.replaceState(null,"",location.pathname+(q.size||q.toString()?"?"+q:"")+location.hash);}
 syncInputs();render();
 </script>
-<script src="/en/en.js?v=20261226a"></script>
+<script src="/en/en.js?v=20261226c"></script>
 <script src="/engagement.js?v=94d9ee80" defer></script>
 </body></html>
